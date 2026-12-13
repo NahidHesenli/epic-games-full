@@ -1,0 +1,869 @@
+{
+  "games": [
+    {
+      "id": 1,
+      "slug": "cyberpunk-2077",
+      "title": "Cyberpunk 2077",
+      "description": "Enter the world of Cyberpunk 2077 — a story-driven open-world RPG set in Night City.",
+      "status": "AVAILABLE NOW",
+      "price": 59.99,
+      "banner": "/images/games/cyberpunk-banner.jpg",
+      "cover": "/images/games/cyberpunk-cover.jpg",
+      "genres": [
+        "action",
+        "rpg"
+      ],
+      "features": [
+        "single-player"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "cyberpunk-2077",
+        "developer": "CD PROJEKT RED",
+        "publisher": "CD PROJEKT RED",
+        "releaseDate": "2020-12-10",
+        "rating": 4.7,
+        "about": "Enter the world of Cyberpunk 2077 — a story-driven open-world RPG set in Night City. Explore Night City as V, choose your abilities and equipment, and navigate competing factions in a sprawling role-playing adventure.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/cyberpunk-banner.jpg",
+            "thumbnail": "/images/games/cyberpunk-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/cyberpunk-screen-2.jpg",
+            "thumbnail": "/images/games/cyberpunk-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 10",
+            "processor": "Core i7-6700 / Ryzen 5 1600",
+            "memory": "12 GB",
+            "graphics": "GTX 1060 6 GB / RX 580 8 GB / Arc A380",
+            "storage": "70 GB SSD",
+            "directX": "12"
+          },
+          "recommended": {
+            "os": "Windows 10",
+            "processor": "Core i7-12700 / Ryzen 7 7800X (as listed)",
+            "memory": "16 GB",
+            "graphics": "RTX 2060 SUPER / RX 5700 XT / Arc A770",
+            "storage": "70 GB SSD",
+            "directX": "12"
+          }
+        },
+        "sourceUrl": "https://store.epicgames.com/p/cyberpunk-2077",
+        "editions": [
+          {
+            "title": "Ultimate Edition",
+            "kind": "Edition",
+            "description": "Base game and Phantom Liberty."
+          },
+          {
+            "title": "Phantom Liberty",
+            "kind": "Add-on",
+            "description": "A story expansion set in Dogtown."
+          }
+        ],
+        "keyArt": "/images/games/cyberpunk-keyart.jpg"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "alan-wake-2",
+      "title": "Alan Wake 2",
+      "description": "Enter a psychological horror story filled with darkness, mystery and supernatural forces.",
+      "status": "AVAILABLE NOW",
+      "price": 49.99,
+      "banner": "/images/games/alanwake-banner.jpg",
+      "cover": "/images/games/alanwake-cover.jpg",
+      "genres": [
+        "action",
+        "horror"
+      ],
+      "features": [
+        "single-player"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "alan-wake-2",
+        "developer": "Remedy Entertainment",
+        "publisher": "Epic Games Publishing",
+        "releaseDate": "2023-10-27",
+        "about": "Enter a psychological horror story filled with darkness, mystery and supernatural forces. Follow FBI agent Saga Anderson and writer Alan Wake through interconnected mysteries, investigation and survival horror.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/alanwake-banner.jpg",
+            "thumbnail": "/images/games/alanwake-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/alanwake-screen-2.jpg",
+            "thumbnail": "/images/games/alanwake-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 10/11 64-bit",
+            "processor": "Core i5-7600K / AMD equivalent",
+            "memory": "16 GB",
+            "graphics": "GTX 1070 / RX 5600 XT",
+            "storage": "90 GB SSD"
+          },
+          "recommended": {
+            "os": "Windows 10/11 64-bit",
+            "processor": "Ryzen 7 3700X / Intel equivalent",
+            "memory": "16 GB",
+            "graphics": "RTX 3060 / RX 6600 XT",
+            "storage": "90 GB SSD"
+          }
+        },
+        "rating": 4.8,
+        "sourceUrl": "https://store.epicgames.com/p/alan-wake-2",
+        "editions": [
+          {
+            "title": "Deluxe Edition",
+            "kind": "Edition",
+            "description": "Base game and the Deluxe Upgrade content."
+          }
+        ],
+        "keyArt": "/images/games/alanwake-keyart.jpg"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "red-dead-redemption-2",
+      "title": "Red Dead Redemption 2",
+      "description": "Experience an epic tale of life in America at the dawn of the modern age.",
+      "status": "AVAILABLE NOW",
+      "price": 19.79,
+      "banner": "/images/games/rdr2-banner.jpg",
+      "cover": "/images/games/rdr2-cover.jpg",
+      "originalPrice": 59.99,
+      "discount": 67,
+      "genres": [
+        "action",
+        "adventure"
+      ],
+      "features": [
+        "single-player",
+        "multiplayer"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "red-dead-redemption-2",
+        "developer": "Rockstar Games",
+        "publisher": "Rockstar Games",
+        "releaseDate": "2019-11-05",
+        "rating": 4.9,
+        "about": "Experience an epic tale of life in America at the dawn of the modern age. Follow Arthur Morgan through a changing American frontier, with exploration, story missions and optional online play.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/rdr2-banner.jpg",
+            "thumbnail": "/images/games/rdr2-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/rdr2-screen-2.jpg",
+            "thumbnail": "/images/games/rdr2-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 10",
+            "processor": "Core i5-2500K / FX-6300",
+            "memory": "8 GB",
+            "graphics": "GTX 770 2 GB / R9 280 3 GB",
+            "storage": "150 GB"
+          },
+          "recommended": {
+            "os": "Windows 10",
+            "processor": "Core i7-4770K / Ryzen 5 1500X",
+            "memory": "12 GB",
+            "graphics": "GTX 1060 6 GB / RX 480 4 GB",
+            "storage": "150 GB"
+          }
+        },
+        "languages": [
+          "English",
+          "French",
+          "German",
+          "Spanish",
+          "Russian"
+        ],
+        "sourceUrl": "https://store.epicgames.com/p/red-dead-redemption-2",
+        "editions": [
+          {
+            "title": "Ultimate Edition",
+            "kind": "Edition",
+            "description": "Additional Story Mode and online bonuses."
+          },
+          {
+            "title": "Red Dead Online",
+            "kind": "Edition",
+            "description": "Standalone online experience."
+          }
+        ],
+        "keyArt": "/images/games/rdr2-keyart.jpg"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "hogwarts-legacy",
+      "title": "Hogwarts Legacy",
+      "description": "Experience Hogwarts in the 1800s and discover your own magical adventure.",
+      "status": "AVAILABLE NOW",
+      "price": 29.99,
+      "banner": "/images/games/hogwarts-banner.jpg",
+      "cover": "/images/games/hogwarts-cover.jpg",
+      "originalPrice": 59.99,
+      "discount": 50,
+      "genres": [
+        "adventure",
+        "rpg"
+      ],
+      "features": [
+        "single-player"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "hogwarts-legacy",
+        "developer": "Avalanche Software",
+        "publisher": "Warner Bros. Games",
+        "releaseDate": "2023-02-10",
+        "about": "Experience Hogwarts in the 1800s and discover your own magical adventure. Study spells, explore Hogwarts and the surrounding countryside, and develop your own wizard or witch.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/hogwarts-banner.jpg",
+            "thumbnail": "/images/games/hogwarts-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/hogwarts-screen-2.jpg",
+            "thumbnail": "/images/games/hogwarts-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 10",
+            "processor": "Core i5-8400 / Ryzen 5 2600",
+            "memory": "16 GB",
+            "graphics": "GTX 1070 / RX Vega 56",
+            "storage": "85 GB (SSD preferred)",
+            "directX": "12"
+          },
+          "recommended": {
+            "os": "Windows 10",
+            "processor": "Core i7-8700 / Ryzen 5 3600",
+            "memory": "16 GB",
+            "graphics": "GTX 1080 Ti / RX 5700 XT",
+            "storage": "85 GB SSD",
+            "directX": "12"
+          }
+        },
+        "rating": 4.7,
+        "sourceUrl": "https://store.epicgames.com/p/hogwarts-legacy",
+        "keyArt": "/images/games/hogwarts-keyart.jpg"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "fortnite",
+      "title": "Fortnite",
+      "description": "Play, create and explore endless experiences with your friends.",
+      "status": "PLAY FOR FREE",
+      "price": 0,
+      "banner": "/images/games/fortnite-banner.jpg",
+      "cover": "/images/games/fortnite-cover.jpg",
+      "genres": [
+        "action"
+      ],
+      "features": [
+        "multiplayer"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "fortnite",
+        "developer": "Epic Games",
+        "publisher": "Epic Games",
+        "releaseDate": "2017-07-21",
+        "about": "Play, create and explore endless experiences with your friends. Play competitive matches, cooperative adventures and creator-made experiences across a range of game modes.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/fortnite-banner.jpg",
+            "thumbnail": "/images/games/fortnite-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/fortnite-screen-2.jpg",
+            "thumbnail": "/images/games/fortnite-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 10 64-bit",
+            "processor": "Core i3-3225",
+            "memory": "8 GB",
+            "graphics": "Intel HD 4000 / Radeon Vega 8",
+            "storage": "Not specified by publisher"
+          },
+          "recommended": {
+            "os": "Windows 10/11 64-bit",
+            "processor": "Core i5-7300U / Ryzen 3 3300U",
+            "memory": "16 GB",
+            "graphics": "GTX 960 / R9 280",
+            "storage": "NVMe SSD",
+            "directX": "11"
+          }
+        },
+        "rating": 4.3,
+        "sourceUrl": "https://store.epicgames.com/p/fortnite",
+        "keyArt": "/images/games/fortnite-keyart.jpg"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "rocket-league",
+      "title": "Rocket League",
+      "description": "High-powered arcade soccer.",
+      "status": "PLAY FOR FREE",
+      "price": 0,
+      "banner": "/images/games/rocketleague-banner.jpg",
+      "cover": "/images/games/rocketleague-cover.jpg",
+      "genres": [
+        "racing",
+        "sports"
+      ],
+      "features": [
+        "single-player",
+        "multiplayer"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "rocket-league",
+        "developer": "Psyonix LLC",
+        "publisher": "Psyonix LLC",
+        "releaseDate": "2015-07-07",
+        "about": "High-powered arcade soccer. Drive rocket-powered cars in team-based football matches, practice aerial moves and customize your vehicles.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/rocketleague-banner.jpg",
+            "thumbnail": "/images/games/rocketleague-banner.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 7 or newer (64-bit; publisher listing)",
+            "processor": "2.5 GHz dual-core",
+            "memory": "4 GB",
+            "graphics": "GeForce 760 / R7 270X",
+            "storage": "20 GB",
+            "directX": "11"
+          },
+          "recommended": {
+            "os": "Windows 7 or newer (64-bit; publisher listing)",
+            "processor": "3 GHz quad-core",
+            "memory": "8 GB",
+            "graphics": "GTX 1060 / RX 470",
+            "storage": "20 GB",
+            "directX": "11"
+          }
+        },
+        "rating": 4.4,
+        "sourceUrl": "https://store.epicgames.com/p/rocket-league",
+        "keyArt": "/images/games/rocketleague-keyart.jpg"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "fall-guys",
+      "title": "Fall Guys",
+      "description": "Multiplayer party action.",
+      "status": "PLAY FOR FREE",
+      "price": 0,
+      "banner": "/images/games/fallguys-banner.jpg",
+      "cover": "/images/games/fallguys-cover.jpg",
+      "genres": [
+        "casual"
+      ],
+      "features": [
+        "multiplayer"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "fall-guys",
+        "developer": "Mediatonic",
+        "publisher": "Epic Games",
+        "releaseDate": "2020-08-03",
+        "about": "Multiplayer party action. Compete in colorful obstacle courses and team challenges, or explore player-created levels.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/fallguys-banner.jpg",
+            "thumbnail": "/images/games/fallguys-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/fallguys-screen-2.jpg",
+            "thumbnail": "/images/games/fallguys-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 10 64-bit",
+            "processor": "Core i5 / AMD equivalent",
+            "memory": "8 GB",
+            "graphics": "GTX 660 / HD 7950",
+            "storage": "2 GB"
+          },
+          "recommended": {
+            "os": "Windows 10 64-bit",
+            "processor": "Core i5 / AMD equivalent",
+            "memory": "8 GB",
+            "graphics": "GTX 660 / HD 7950",
+            "storage": "2 GB"
+          }
+        },
+        "rating": 4.5,
+        "sourceUrl": "https://store.epicgames.com/p/fall-guys",
+        "keyArt": "/images/games/fallguys-keyart.jpg"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "genshin-impact",
+      "title": "Genshin Impact",
+      "description": "Explore a fantasy world.",
+      "status": "PLAY FOR FREE",
+      "price": 0,
+      "banner": "/images/games/genshin-banner.jpg",
+      "cover": "/images/games/genshin-cover.jpg",
+      "genres": [
+        "adventure",
+        "rpg"
+      ],
+      "features": [
+        "single-player",
+        "multiplayer"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "genshin-impact",
+        "developer": "COGNOSPHERE PTE. LTD. (Epic listing)",
+        "publisher": "COGNOSPHERE PTE. LTD.",
+        "releaseDate": "2021-06-08",
+        "about": "Explore a fantasy world. Travel through Teyvat, discover regions and characters, and combine elemental abilities in real-time combat.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/genshin-banner.jpg",
+            "thumbnail": "/images/games/genshin-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/genshin-screen-2.jpg",
+            "thumbnail": "/images/games/genshin-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 10 64-bit",
+            "processor": "6th-gen Core i5 / Ryzen equivalent",
+            "memory": "8 GB",
+            "graphics": "GTX 1050 or equivalent",
+            "storage": "110 GB",
+            "directX": "11"
+          },
+          "recommended": {
+            "os": "Windows 10/11 64-bit",
+            "processor": "7th-gen Core i7 / Ryzen 5000 series",
+            "memory": "16 GB",
+            "graphics": "GTX 1060 6 GB or better",
+            "storage": "150 GB",
+            "directX": "11"
+          }
+        },
+        "rating": 4.6,
+        "sourceUrl": "https://store.epicgames.com/p/genshin-impact",
+        "keyArt": "/images/games/genshin-keyart.jpg"
+      }
+    },
+    {
+      "id": 201,
+      "slug": "upcoming-game-1",
+      "title": "Demo Upcoming Game 01",
+      "description": "Fictional catalog entry for testing the coming-soon experience. Not an announced commercial game.",
+      "status": "COMING SOON",
+      "releaseStatus": "upcoming",
+      "price": 0,
+      "banner": "/images/games/upcoming1-banner.jpg",
+      "cover": "/images/games/upcoming1-cover.jpg",
+      "genres": [],
+      "features": [],
+      "platforms": [],
+      "type": "Base Game",
+      "details": {
+        "slug": "upcoming-game-1",
+        "developer": "Demo entry",
+        "publisher": "Demo entry",
+        "releaseDate": "TBA",
+        "about": "Fictional catalog entry for testing the coming-soon experience. Not an announced commercial game.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/upcoming1-banner.jpg",
+            "thumbnail": "/images/games/upcoming1-banner.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": 202,
+      "slug": "upcoming-game-2",
+      "title": "Demo Upcoming Game 02",
+      "description": "Fictional catalog entry for testing the coming-soon experience. Not an announced commercial game.",
+      "status": "COMING SOON",
+      "releaseStatus": "upcoming",
+      "price": 69.99,
+      "banner": "/images/games/upcoming2-banner.jpg",
+      "cover": "/images/games/upcoming2-cover.jpg",
+      "genres": [],
+      "features": [],
+      "platforms": [],
+      "type": "Base Game",
+      "details": {
+        "slug": "upcoming-game-2",
+        "developer": "Demo entry",
+        "publisher": "Demo entry",
+        "releaseDate": "TBA",
+        "about": "Fictional catalog entry for testing the coming-soon experience. Not an announced commercial game.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/upcoming2-banner.jpg",
+            "thumbnail": "/images/games/upcoming2-banner.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": 203,
+      "slug": "upcoming-game-3",
+      "title": "Demo Upcoming Game 03",
+      "description": "Fictional catalog entry for testing the coming-soon experience. Not an announced commercial game.",
+      "status": "COMING SOON",
+      "releaseStatus": "upcoming",
+      "price": 0,
+      "banner": "/images/games/upcoming3-banner.jpg",
+      "cover": "/images/games/upcoming3-cover.jpg",
+      "genres": [],
+      "features": [],
+      "platforms": [],
+      "type": "Base Game",
+      "details": {
+        "slug": "upcoming-game-3",
+        "developer": "Demo entry",
+        "publisher": "Demo entry",
+        "releaseDate": "TBA",
+        "about": "Fictional catalog entry for testing the coming-soon experience. Not an announced commercial game.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/upcoming3-banner.jpg",
+            "thumbnail": "/images/games/upcoming3-banner.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": 204,
+      "slug": "upcoming-game-4",
+      "title": "Demo Upcoming Game 04",
+      "description": "Fictional catalog entry for testing the coming-soon experience. Not an announced commercial game.",
+      "status": "COMING SOON",
+      "releaseStatus": "upcoming",
+      "price": 0,
+      "banner": "/images/games/upcoming4-banner.jpg",
+      "cover": "/images/games/upcoming4-cover.jpg",
+      "genres": [],
+      "features": [],
+      "platforms": [],
+      "type": "Base Game",
+      "details": {
+        "slug": "upcoming-game-4",
+        "developer": "Demo entry",
+        "publisher": "Demo entry",
+        "releaseDate": "TBA",
+        "about": "Fictional catalog entry for testing the coming-soon experience. Not an announced commercial game.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/upcoming4-banner.jpg",
+            "thumbnail": "/images/games/upcoming4-banner.jpg"
+          }
+        ]
+      }
+    },
+    {
+      "id": 101,
+      "slug": "ghostwire-tokyo",
+      "title": "Ghostwire: Tokyo",
+      "description": "Explore a supernatural Tokyo and confront mysterious spirits.",
+      "status": "AVAILABLE NOW",
+      "price": 59.99,
+      "banner": "/images/games/ghostwire-banner.jpg",
+      "cover": "/images/games/ghostwire-cover.jpg",
+      "genres": [
+        "action",
+        "horror"
+      ],
+      "features": [
+        "single-player"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "ghostwire-tokyo",
+        "developer": "Tango Gameworks",
+        "publisher": "Bethesda Softworks",
+        "releaseDate": "2022-03-25",
+        "about": "Explore a supernatural Tokyo and confront mysterious spirits. Investigate a supernatural disappearance in Tokyo using spiritual abilities and explore its streets and shrines.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/ghostwire-banner.jpg",
+            "thumbnail": "/images/games/ghostwire-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/ghostwire-screen-2.jpg",
+            "thumbnail": "/images/games/ghostwire-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 10 64-bit v1909+",
+            "processor": "Core i7-4770K / Ryzen 5 2600",
+            "memory": "12 GB",
+            "graphics": "GTX 1060 / RX 5500 XT / Arc A380 (6 GB VRAM)",
+            "storage": "26 GB (SSD preferred)",
+            "directX": "12"
+          },
+          "recommended": {
+            "os": "Windows 10 64-bit v1909+",
+            "processor": "Core i7-6700 / Ryzen 5 2600",
+            "memory": "16 GB",
+            "graphics": "GTX 1080 / RX 5600 XT / Arc A750 (6 GB VRAM)",
+            "storage": "26 GB (SSD preferred)",
+            "directX": "12"
+          }
+        },
+        "rating": 4.5,
+        "sourceUrl": "https://store.epicgames.com/p/ghostwire-tokyo",
+        "editions": [
+          {
+            "title": "Deluxe Edition",
+            "kind": "Edition",
+            "description": "Base game and bonus cosmetic content."
+          }
+        ],
+        "keyArt": "/images/games/ghostwire-keyart.jpg"
+      }
+    },
+    {
+      "id": 102,
+      "slug": "control",
+      "title": "Control",
+      "description": "Explore a mysterious federal agency and supernatural powers.",
+      "status": "AVAILABLE NOW",
+      "price": 39.99,
+      "banner": "/images/games/control-banner.jpg",
+      "cover": "/images/games/control-cover.jpg",
+      "genres": [
+        "action",
+        "adventure"
+      ],
+      "features": [
+        "single-player"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "type": "Base Game",
+      "releaseStatus": "released",
+      "details": {
+        "slug": "control",
+        "developer": "Remedy Entertainment",
+        "publisher": "Remedy Entertainment",
+        "releaseDate": "2019-08-27",
+        "about": "Explore a mysterious federal agency and supernatural powers. Explore a shifting government headquarters as Jesse Faden, combining supernatural abilities with action combat.",
+        "media": [
+          {
+            "id": 1,
+            "type": "image",
+            "src": "/images/games/control-banner.jpg",
+            "thumbnail": "/images/games/control-banner.jpg"
+          },
+          {
+            "id": 2,
+            "type": "image",
+            "src": "/images/games/control-screen-2.jpg",
+            "thumbnail": "/images/games/control-screen-2.jpg"
+          }
+        ],
+        "requirements": {
+          "minimum": {
+            "os": "Windows 7 64-bit (publisher listing)",
+            "processor": "Core i5-4690 / FX 4350",
+            "memory": "8 GB",
+            "graphics": "GTX 780 / R9 280X",
+            "storage": "Not specified by publisher",
+            "directX": "11"
+          },
+          "recommended": {
+            "os": "Windows 10 64-bit",
+            "processor": "Core i5-7600K / Ryzen 5 1600X",
+            "memory": "16 GB",
+            "graphics": "GTX 1660/1060 / RX 580",
+            "storage": "Not specified by publisher",
+            "directX": "11 / 12"
+          }
+        },
+        "rating": 4.6,
+        "sourceUrl": "https://store.epicgames.com/p/control",
+        "editions": [
+          {
+            "title": "Ultimate Edition",
+            "kind": "Edition",
+            "description": "Base game and its two expansions."
+          },
+          {
+            "title": "The Foundation",
+            "kind": "Add-on",
+            "description": "Expansion exploring the foundations of the Oldest House."
+          },
+          {
+            "title": "AWE",
+            "kind": "Add-on",
+            "description": "Expansion investigating the Investigations Sector."
+          }
+        ],
+        "keyArt": "/images/games/control-keyart.jpg"
+      }
+    }
+  ],
+  "featuredSlugs": [
+    "cyberpunk-2077",
+    "alan-wake-2",
+    "red-dead-redemption-2",
+    "hogwarts-legacy",
+    "fortnite"
+  ],
+  "rankings": [
+    {
+      "id": "top-sellers",
+      "title": "Top Sellers",
+      "slugs": [
+        "cyberpunk-2077",
+        "red-dead-redemption-2",
+        "hogwarts-legacy",
+        "alan-wake-2"
+      ]
+    },
+    {
+      "id": "most-played",
+      "title": "Most Played",
+      "slugs": [
+        "fortnite",
+        "rocket-league",
+        "fall-guys",
+        "genshin-impact"
+      ]
+    },
+    {
+      "id": "top-upcoming",
+      "title": "Top Upcoming",
+      "slugs": [
+        "upcoming-game-1",
+        "upcoming-game-2",
+        "upcoming-game-3",
+        "upcoming-game-4"
+      ]
+    }
+  ],
+  "freeOffers": [
+    {
+      "slug": "ghostwire-tokyo",
+      "startDate": "2026-12-03T15:00:00Z",
+      "endDate": "2026-12-10T15:00:00Z"
+    },
+    {
+      "slug": "control",
+      "startDate": "2026-12-10T15:00:00Z",
+      "endDate": "2026-12-17T15:00:00Z"
+    }
+  ]
+}

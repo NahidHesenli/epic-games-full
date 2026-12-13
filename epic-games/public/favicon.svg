@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 46">
+    <path fill="white" d="M2 1H38V35L20 45L2 35Z"/>
+    <text x="20" y="18" text-anchor="middle"
+          font-family="Arial" font-size="15"
+          font-weight="900" fill="#18181c">EPIC</text>
+    <text x="20" y="28" text-anchor="middle"
+          font-family="Arial" font-size="9"
+          font-weight="900" fill="#18181c">GAMES</text>
+</svg>

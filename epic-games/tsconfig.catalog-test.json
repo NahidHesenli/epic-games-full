@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "types": [],
+    "rootDir": "src",
+    "outDir": ".catalog-test"
+  },
+  "include": ["src/utils/authValidation.ts", "src/utils/freeGameStatus.ts", "src/utils/apiError.ts", "src/types/freeGame.ts"]
+}

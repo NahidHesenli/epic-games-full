@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "name": "Action",
+        "slug": "action",
+        "image": "/images/categories/action.jpg"
+    },
+    {
+        "id": 2,
+        "name": "Adventure",
+        "slug": "adventure",
+        "image": "/images/categories/adventure.jpg"
+    },
+    {
+        "id": 3,
+        "name": "RPG",
+        "slug": "rpg",
+        "image": "/images/categories/rpg.jpg"
+    },
+    {
+        "id": 4,
+        "name": "Strategy",
+        "slug": "strategy",
+        "image": "/images/categories/strategy.jpg"
+    },
+    {
+        "id": 5,
+        "name": "Racing",
+        "slug": "racing",
+        "image": "/images/categories/racing.jpg"
+    },
+    {
+        "id": 6,
+        "name": "Horror",
+        "slug": "horror",
+        "image": "/images/categories/horror.jpg"
+    }
+]

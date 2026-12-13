@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-epic-bg: #101014;
+  --color-epic-surface: #18181c;
+  --color-epic-blue: #26bbff;
+  --color-epic-muted: #a0a0a0;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-epic-bg text-white min-h-screen;
+    font-family: "Inter Variable", sans-serif;
+    margin: 0;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@theme {
+  --animate-menu-in: menu-in 180ms ease-out;
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+@theme {
+  --animate-slide-content: slide-content 500ms ease-out;
+
+  @keyframes slide-content {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-content {
+    animation: none;
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  #root {
+    min-height: 100vh;
+  }
+  :focus-visible {
+    outline: 2px solid #26bbff;
+    outline-offset: 3px;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  img {
+    max-width: 100%;
+  }
+  ::selection {
+    background: #26bbff;
+    color: #101014;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
