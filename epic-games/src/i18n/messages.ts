@@ -267,6 +267,8 @@ export const messages = new Map<string, { es: string; tr: string }>([
   ["Save Now", { es: "Ahorra ahora", tr: "Şimdi tasarruf et" }],
   ["Pre-Purchase", { es: "Precomprar", tr: "Ön satın al" }],
   ["Learn More", { es: "Más información", tr: "Daha fazla bilgi" }],
+  ["Official game site", { es: "Sitio oficial del juego", tr: "Oyunun resmî sitesi" }],
+  ["Game trailer", { es: "Tráiler del juego", tr: "Oyun fragmanı" }],
   ["Screenshot preview", { es: "Vista previa de capturas", tr: "Ekran görüntüsü önizlemesi" }],
   ["Artwork preview", { es: "Vista previa de ilustración", tr: "Görsel önizleme" }],
   ["This video could not be loaded.", { es: "No se pudo cargar el video.", tr: "Bu video yüklenemedi." }],

@@ -9,7 +9,8 @@ public record GameDetailsDto(
     string? AgeRating,
     string? Logo,
     List<GameMediaDto> Media,
-    List<SystemRequirementDto> Requirements
+    List<SystemRequirementDto> Requirements,
+    string? OfficialPageUrl = null
 );
 
 public record GameMediaDto(

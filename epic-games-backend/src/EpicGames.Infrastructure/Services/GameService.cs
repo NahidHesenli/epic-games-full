@@ -11,6 +11,13 @@ namespace EpicGames.Infrastructure.Services;
 
 public class GameService : IGameService
 {
+    private static readonly IReadOnlyDictionary<string, string> ReferenceGames = new Dictionary<string, string>
+    {
+        ["unreal-tournament"] = "https://www.epicgames.com/unrealtournament/",
+        ["infinity-blade"] = "https://www.epicgames.com/infinityblade/en-US/game-info/infinity-blade-i",
+        ["robo-recall"] = "https://www.epicgames.com/roborecall/en-US/home",
+    };
+
     private readonly AppDbContext _context;
 
     public GameService(AppDbContext context)
@@ -320,7 +327,8 @@ public class GameService : IGameService
             .Trim()
             .ToLowerInvariant();
 
-        var game = await GetDetailsQuery()
+        ReferenceGames.TryGetValue(normalizedSlug, out var officialPageUrl);
+        var game = await GetDetailsQuery(includeReference: officialPageUrl is not null)
             .FirstOrDefaultAsync(
                 x => x.Slug == normalizedSlug,
                 cancellationToken
@@ -328,7 +336,7 @@ public class GameService : IGameService
 
         return game is null
             ? null
-            : MapDetails(game);
+            : MapDetails(game) with { OfficialPageUrl = officialPageUrl };
     }
 
     public async Task<IReadOnlyList<CategoryDto>>
@@ -350,13 +358,13 @@ public class GameService : IGameService
             .ToListAsync(cancellationToken);
     }
 
-    private IQueryable<Game> GetDetailsQuery()
+    private IQueryable<Game> GetDetailsQuery(bool includeReference = false)
 {
     var now = DateTimeOffset.UtcNow;
 
     return _context.Games
         .AsNoTracking()
-        .Where(x => x.IsPublished && !x.IsArchived)
+        .Where(x => (x.IsPublished || includeReference) && !x.IsArchived)
         .Include(x => x.GameCategories)
             .ThenInclude(x => x.Category)
         .Include(x => x.Media)

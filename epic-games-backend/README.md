@@ -14,6 +14,7 @@ dotnet ef database update --project src/EpicGames.Infrastructure --startup-proje
 dotnet run --project src/EpicGames.API --launch-profile http -- --seed-roles=true
 dotnet run --project src/EpicGames.API --launch-profile http -- --seed-catalog=true --seed-demo-content=true
 dotnet run --project src/EpicGames.API --launch-profile http -- --seed-store-catalog=true
+dotnet run --project src/EpicGames.API --launch-profile http -- --seed-epic-games=true
 dotnet run --project src/EpicGames.API --launch-profile http
 ```
 

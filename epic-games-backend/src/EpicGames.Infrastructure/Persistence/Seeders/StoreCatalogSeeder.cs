@@ -35,7 +35,7 @@ public static class StoreCatalogSeeder
                     Slug = row.Slug, Title = row.Title, Description = row.Description, About = row.About,
                     BasePrice = row.Price, Developer = row.Developer, Publisher = row.Publisher,
                     ReleaseDate = row.ReleaseDate, CoverImage = row.Cover, BannerImage = row.Banner, LogoImage = row.Logo,
-                    ReleaseStatus = row.ReleaseStatus ?? GameReleaseStatus.Released, IsPublished = true,
+                    ReleaseStatus = row.ReleaseStatus ?? GameReleaseStatus.Released, IsPublished = row.Publish ?? true,
                 };
                 foreach (var genre in row.Genres)
                 {
@@ -67,6 +67,20 @@ public static class StoreCatalogSeeder
             }
 
             if (game.IsArchived) continue;
+            if (row.Publish is bool publish)
+            {
+                game.IsPublished = publish;
+                game.CoverImage = row.Cover;
+                game.BannerImage = row.Banner;
+                game.LogoImage = row.Logo ?? game.LogoImage;
+                game.ReleaseDate ??= row.ReleaseDate;
+
+                foreach (var oldMedia in game.Media.Where(x => x.Url.StartsWith("/images/")).ToArray())
+                {
+                    game.Media.Remove(oldMedia);
+                    context.GameMedia.Remove(oldMedia);
+                }
+            }
             AddMedia(game, row.Media);
             AddOffers(game, row.Offers);
             if (row.Promotion is { } promo && !game.Promotions.Any(x => x.Name == promo.Name))
@@ -170,7 +184,7 @@ public static class StoreCatalogSeeder
     private sealed record GameRow(string Slug, string Title, string Description, string About, decimal Price,
         string Developer, string Publisher, DateOnly? ReleaseDate, string Cover, string Banner, string? Logo, List<MediaRow> Media,
         List<string> Genres, List<string> Features, List<string> Platforms, List<OfferRow> Offers, PromotionRow? Promotion,
-        GameReleaseStatus? ReleaseStatus);
+        GameReleaseStatus? ReleaseStatus, bool? Publish);
     private sealed record UpdateRow(string Slug, List<MediaRow>? Media, List<OfferRow>? Offers, string? Cover, string? Banner, string? Logo);
     private sealed record MediaRow(string Type, string Url, string? Thumbnail);
     private sealed record OfferRow(string Slug, string Title, string Description, string Type, decimal Price,

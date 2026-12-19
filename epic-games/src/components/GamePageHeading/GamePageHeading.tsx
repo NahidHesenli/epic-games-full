@@ -14,7 +14,7 @@ export default function GamePageHeading({ title, slug, children }: { title: stri
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl xl:text-5xl">{title}</h1>
         {children}
       </header>
-      <nav aria-label={t("Game sections")} className="sticky top-[76px] z-30 mb-5 flex items-center gap-6 border-b border-white/10 bg-epic-bg py-1 md:top-[100px] sm:mb-7">
+      <nav aria-label={t("Game sections")} className="sticky top-[76px] z-30 mb-5 flex items-center gap-6 border-b border-white/10 bg-epic-bg py-1 sm:mb-7 md:top-20 xl:top-24">
         <NavLink className={linkClass} to={overview} end>
           {t("Overview")}
         </NavLink>

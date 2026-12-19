@@ -118,7 +118,7 @@ function StoreSearch() {
   };
 
   return (
-    <div ref={containerRef} className="min-w-0 md:relative md:w-[180px] md:shrink-0 xl:w-[240px]">
+    <div ref={containerRef} className="min-w-0 md:relative md:w-[180px] md:shrink-0 xl:w-60">
       <button
         ref={mobileTriggerRef}
         type="button"

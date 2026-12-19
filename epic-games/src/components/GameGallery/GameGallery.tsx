@@ -29,6 +29,7 @@ function GalleryVideo({ src, poster, className, active = true }: { src: string; 
   const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
+  const embeddedTrailer = /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/.test(src);
   const streamed = /\.m3u8(?:[?#]|$)/i.test(src);
   const screenshotPreview = src.startsWith("/catalog-previews/");
   const previewLabel = src.startsWith("/catalog-previews/artwork/") ? "Artwork preview" : "Screenshot preview";
@@ -78,6 +79,14 @@ function GalleryVideo({ src, poster, className, active = true }: { src: string; 
       destroy?.();
     };
   }, [active, src, streamed]);
+
+  if (embeddedTrailer) {
+    return active ? (
+      <iframe src={src} title={t("Game trailer")} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen className="h-full w-full border-0" />
+    ) : (
+      <GalleryImage src={poster ?? ""} />
+    );
+  }
 
   if (failed) {
     return <div className="grid h-full place-items-center px-6 text-center text-sm text-white/70">{t("This video could not be loaded.")}</div>;

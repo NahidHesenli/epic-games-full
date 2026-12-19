@@ -55,6 +55,7 @@ export interface BackendGameDetails {
   logo: string | null;
   media: BackendGameMedia[];
   requirements: BackendRequirement[];
+  officialPageUrl?: string | null;
 }
 
 export interface GameOffer {

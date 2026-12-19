@@ -301,14 +301,16 @@ if (builder.Configuration.GetValue<bool>("seed-roles"))
 
 // Catalog Seeders
 
-if (builder.Configuration.GetValue<bool>("seed-store-catalog"))
+var seedEpicGames = builder.Configuration.GetValue<bool>("seed-epic-games");
+if (seedEpicGames || builder.Configuration.GetValue<bool>("seed-store-catalog"))
 {
     if (!runningMaintenance)
         throw new InvalidOperationException("Store catalog seeding requires Development or Maintenance:EnableCli.");
 
     await using var scope = app.Services.CreateAsyncScope();
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await StoreCatalogSeeder.SeedAsync(context, Path.Combine(app.Environment.ContentRootPath, "SeedData", "store-catalog.json"));
+    var catalogFile = seedEpicGames ? "epic-games-collection.json" : "store-catalog.json";
+    await StoreCatalogSeeder.SeedAsync(context, Path.Combine(app.Environment.ContentRootPath, "SeedData", catalogFile));
     return;
 }
 

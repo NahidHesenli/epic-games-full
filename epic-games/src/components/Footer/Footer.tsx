@@ -13,10 +13,10 @@ const footerGroups = [
       { label: "Fortnite", url: "/game/fortnite" },
       { label: "Fall Guys", url: "/game/fall-guys" },
       { label: "Rocket League", url: "/game/rocket-league" },
-      { label: "Unreal Tournament", url: "https://www.epicgames.com" },
-      { label: "Infinity Blade", url: "https://www.epicgames.com" },
-      { label: "Shadow Complex", url: "https://www.epicgames.com" },
-      { label: "Robo Recall", url: "https://www.epicgames.com" }
+      { label: "Unreal Tournament", url: "/game/unreal-tournament" },
+      { label: "Infinity Blade", url: "/game/infinity-blade" },
+      { label: "Shadow Complex", url: "/game/shadow-complex" },
+      { label: "Robo Recall", url: "/game/robo-recall" }
     ]
   },
   {

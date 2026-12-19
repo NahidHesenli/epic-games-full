@@ -57,9 +57,9 @@ function StoreNavbar() {
 
   return (
     <nav className="sticky top-0 z-40 w-full bg-epic-bg">
-      <div className="relative mx-auto grid h-[76px] w-[90%] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-2 md:flex md:h-[100px] md:gap-8 xl:w-[75%]">
+      <div className="relative mx-auto grid h-[76px] w-[90%] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-2 md:flex md:h-20 md:gap-8 xl:h-24 xl:w-[75%]">
         <StoreSearch />
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden shrink-0 items-center gap-6 md:flex">
           {navigation.map((item) => (
             <NavLink
               key={item.path}
@@ -105,12 +105,9 @@ function StoreNavbar() {
             </div>
           )}
         </div>
-        <div className="flex items-center justify-self-end md:ml-auto md:gap-5">
+        <div className="flex shrink-0 items-center justify-self-end whitespace-nowrap md:ml-auto md:gap-5">
           {authenticated && (
             <>
-              <NavLink to="/library" className={({ isActive }) => `hidden text-sm transition-colors hover:text-white xl:block ${isActive ? "text-white" : "text-white/60"}`}>
-                {t("Library")}
-              </NavLink>
               <NavLink
                 to="/wishlist"
                 aria-label={t("Wishlist")}
@@ -155,7 +152,7 @@ function StoreNavbar() {
               <span className="hidden lg:block">{t("Cart")}</span>
               <ShoppingCart size={20} className="lg:hidden" />
               {cartCount > 0 && (
-                <span className="absolute top-0 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-epic-blue px-1 text-[10px] font-semibold text-black md:static md:h-5 md:min-w-5 md:bg-white md:text-xs">
+                <span className="absolute top-0 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-epic-blue px-1 text-[10px] font-semibold text-black md:static md:h-5 md:min-w-6 md:px-2 md:text-xs">
                   {cartCount}
                 </span>
               )}

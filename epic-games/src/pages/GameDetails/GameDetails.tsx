@@ -53,10 +53,11 @@ function GameDetails() {
   const authenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const gift = params.get("gift");
   const detailsQuery = useGetGameBySlugQuery(slug, { skip: !slug });
-  const offersQuery = useGetGameOffersQuery(slug, { skip: !slug });
-  const { currentData: achievements } = useGetGameAchievementsQuery(slug, { skip: !slug });
-  const { currentData: ratings } = useGetGameReviewsQuery({ slug, page: 1 }, { skip: !slug });
-  const details = detailsQuery.data;
+  const details = detailsQuery.currentData;
+  const skipStoreQueries = !details || !!details.officialPageUrl;
+  const offersQuery = useGetGameOffersQuery(slug, { skip: skipStoreQueries });
+  const { currentData: achievements } = useGetGameAchievementsQuery(slug, { skip: skipStoreQueries });
+  const { currentData: ratings } = useGetGameReviewsQuery({ slug, page: 1 }, { skip: skipStoreQueries });
   const game = details ? toFeaturedGame(details.game) : null;
   const mappedDetails = useMemo<GameDetailsInfo | undefined>(() => {
     if (!details) return undefined;
@@ -86,7 +87,7 @@ function GameDetails() {
     };
   }, [details]);
 
-  if (detailsQuery.isLoading)
+  if (detailsQuery.isFetching && !details)
     return (
       <div className="grid animate-pulse gap-8 pb-20 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="aspect-video rounded-xl bg-white/5" />
@@ -103,6 +104,19 @@ function GameDetails() {
       </div>
     );
   if (!game || !details || !mappedDetails) return <EmptyState icon={PackageOpen} title={t("Game not found")} actionLabel={t("Browse Games")} actionLink="/browse" />;
+
+  if (details.officialPageUrl) {
+    return (
+      <article className="max-w-5xl space-y-6 pb-20">
+        <h1 className="text-3xl font-bold md:text-5xl">{game.title}</h1>
+        <GameGallery key={game.slug} media={mappedDetails.media} title={game.title} />
+        <OverviewDescription key={game.id} text={details.about || game.description} />
+        <a href={details.officialPageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white/10 px-4 py-2 font-medium hover:bg-white/15">
+          {t("Official game site")} <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </article>
+    );
+  }
 
   const editions = (offersQuery.data ?? []).filter((item) => item.type === "edition");
   const dlcs = (offersQuery.data ?? []).filter((item) => item.type === "dlc");
@@ -123,7 +137,7 @@ function GameDetails() {
       </GamePageHeading>
       <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-x-10 xl:gap-x-14">
         <div className="min-w-0 lg:col-start-1 lg:row-start-1">
-          <GameGallery media={mappedDetails.media} title={game.title} />
+          <GameGallery key={game.slug} media={mappedDetails.media} title={game.title} />
         </div>
         <div className="lg:sticky lg:top-40 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <GamePurchasePanel game={game} details={mappedDetails} discountEndsAt={details.game.discountEndsAt} hasOffers={editions.length + dlcs.length > 0} />
