@@ -9,20 +9,17 @@ using EpicGames.Infrastructure.Identity;
 using EpicGames.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Hosting;
 using Npgsql;
 
 namespace EpicGames.Infrastructure.Services;
 
-public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHostEnvironment environment) : IGiftService
+public class GiftService(AppDbContext context, ILookupNormalizer normalizer) : IGiftService
 {
     private const string Accepted = "accepted";
     private const string Declined = "declined";
     private const string Expired = "expired";
     private const string AlreadyOwned = "already-owned";
     private const string Unavailable = "unavailable";
-
-    private bool CheckoutEnabled => environment.IsDevelopment() || environment.IsEnvironment("Demo");
 
     public Task<int> CountPendingAsync(Guid userId, CancellationToken ct)
     {
@@ -35,14 +32,42 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
     {
         var product = await FindProductAsync(query, DateTimeOffset.UtcNow, ct);
         return product is null ? null : new GiftQuote(product.Item.GameId, product.Item.GameOfferId,
-            product.Item.ProductName, product.GameSlug, product.Image, product.Item.FinalPrice, CheckoutEnabled);
+            product.Item.ProductName, product.GameSlug, product.Image, product.Item.FinalPrice, true,
+            product.Artwork, product.AgeRating, product.Item.BasePrice, product.Item.DiscountPercent, product.DiscountEndsAt);
     }
 
-    public async Task<PagedResult<GiftDto>> ListAsync(Guid userId, bool sent, int page, int pageSize, CancellationToken ct)
+    public async Task<GiftRecipient?> FindRecipientAsync(Guid userId, string recipient, CancellationToken ct)
+    {
+        var identifier = recipient.Trim();
+        var users = context.Users.AsNoTracking().Where(x => x.IsActive);
+        if (identifier.Contains('@'))
+        {
+            var email = normalizer.NormalizeEmail(identifier);
+            users = users.Where(x => x.NormalizedEmail == email);
+        }
+        else
+        {
+            var name = identifier.ToUpperInvariant();
+            users = users.Where(x => x.DisplayName == identifier || x.DisplayName.ToUpper() == name);
+        }
+
+        var matches = await users.Select(x => new GiftRecipient(x.Id, x.DisplayName)).Take(2).ToListAsync(ct);
+        return matches.Count == 1 && matches[0].Id != userId ? matches[0] : null;
+    }
+
+    public async Task<PagedResult<GiftDto>> ListAsync(Guid userId, GiftListView view, int page, int pageSize, CancellationToken ct)
     {
         var now = DateTimeOffset.UtcNow;
-        var query = context.Gifts.AsNoTracking().Where(gift =>
-            sent ? gift.SenderId == userId : gift.RecipientId == userId && gift.DeliverAt <= now);
+        var giftsQuery = context.Gifts.AsNoTracking();
+        var received = giftsQuery.Where(gift => gift.RecipientId == userId && gift.DeliverAt <= now);
+        var query = view switch
+        {
+            GiftListView.Sent => giftsQuery.Where(gift => gift.SenderId == userId),
+            GiftListView.Unopened => received.Where(gift => gift.Decision == null && gift.ExpiresAt > now),
+            GiftListView.All => giftsQuery.Where(gift => gift.SenderId == userId ||
+                (gift.RecipientId == userId && gift.DeliverAt <= now)),
+            _ => received
+        };
         var count = await query.CountAsync(ct);
         var offset = ((long)page - 1) * pageSize;
         if (offset >= count) return new PagedResult<GiftDto>([], count, page, pageSize);
@@ -50,7 +75,7 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
         var gifts = await query.Include(x => x.Order).ThenInclude(x => x.Items)
             .OrderByDescending(x => x.Order.CreatedAt).ThenByDescending(x => x.OrderId)
             .Skip((int)offset).Take(pageSize).ToListAsync(ct);
-        return new PagedResult<GiftDto>(gifts.Select(x => Map(x, now)).ToArray(), count, page, pageSize);
+        return new PagedResult<GiftDto>(gifts.Select(x => Map(x, now, x.SenderId == userId)).ToArray(), count, page, pageSize);
     }
 
     public async Task<GiftResult> SendAsync(Guid userId, Guid requestId, SendGiftRequest request, CancellationToken ct)
@@ -58,34 +83,38 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
         if (requestId == Guid.Empty) return new(400, "A valid gift request ID is required.");
         if (!request.AcceptedTerms) return new(400, "Confirm the gift before placing the order.");
 
-        var email = normalizer.NormalizeEmail(request.RecipientEmail.Trim());
+        var hasEmail = !string.IsNullOrWhiteSpace(request.RecipientEmail);
+        if (request.RecipientId == Guid.Empty || request.RecipientId.HasValue == hasEmail)
+            return new(400, "Select a recipient for this gift.");
+
+        var email = hasEmail ? normalizer.NormalizeEmail(request.RecipientEmail!.Trim()) : null;
+        var recipientKey = request.RecipientId is Guid selected ? $"id:{selected:N}" : email;
         var message = request.Message?.Trim() ?? string.Empty;
         var scheduled = request.DeliverAt?.ToUniversalTime();
         var key = $"gift:{requestId:N}";
+        // Keep fingerprints compatible with orders submitted by older checkout clients.
         var requestHash = Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
         {
-            email, message, scheduled, request.GameId, request.OfferId, request.ExpectedPrice, request.SimulatePayment
+            email = recipientKey, message, scheduled, request.GameId, request.OfferId, request.ExpectedPrice, SimulatePayment = true
         })));
         var existing = await FindRequestAsync(userId, key, ct);
         if (existing is not null) return Replay(existing, requestHash);
-        if (!CheckoutEnabled || !request.SimulatePayment) return new(503, "Demo gift checkout is unavailable.");
-
         var now = DateTimeOffset.UtcNow;
         if (scheduled is not null && (scheduled < now || scheduled > now.AddDays(90)))
             return new(400, "Choose a delivery time within the next 90 days.");
 
         var sender = await context.Users.AsNoTracking().SingleOrDefaultAsync(x => x.Id == userId && x.IsActive, ct);
         if (sender is null) return new(403, "Your account is unavailable.");
-        var recipientId = await context.Users.AsNoTracking()
+        var recipientId = request.RecipientId ?? await context.Users.AsNoTracking()
             .Where(x => x.NormalizedEmail == email && x.IsActive && x.Id != userId)
             .Select(x => (Guid?)x.Id).SingleOrDefaultAsync(ct);
-        if (recipientId is null) return new(400, "This recipient cannot receive gifts.");
+        if (recipientId is null || recipientId == userId) return new(400, "This recipient cannot receive gifts.");
 
         await using var transaction = await context.Database.BeginTransactionAsync(ct);
         var recipient = await LockRecipientAsync(recipientId.Value, ct);
         existing = await FindRequestAsync(userId, key, ct);
         if (existing is not null) return Replay(existing, requestHash);
-        if (recipient is null || !recipient.IsActive || recipient.NormalizedEmail != email)
+        if (recipient is null || !recipient.IsActive || (hasEmail && recipient.NormalizedEmail != email))
             return new(400, "This recipient cannot receive gifts.");
 
         var product = await FindProductAsync(request, now, ct);
@@ -136,7 +165,7 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
         {
             await context.SaveChangesAsync(ct);
             await transaction.CommitAsync(ct);
-            return new(201, "Gift order placed.", Map(gift, now));
+            return new(201, "Gift order placed.", Map(gift, now, isSent: true));
         }
         catch (DbUpdateException ex) when (IsUniqueViolation(ex))
         {
@@ -160,7 +189,7 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
         var original = gift.Decision;
         if (original is not null)
             return original == (accept ? Accepted : Declined) || (accept && original is AlreadyOwned or Unavailable)
-                ? new(200, "Gift already processed.", Map(gift, now))
+                ? new(200, "Gift already processed.", Map(gift, now, isSent: false))
                 : new(409, "This gift is no longer pending.");
 
         var order = gift.Order;
@@ -203,7 +232,7 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
 
         gift.Decision = decision;
         gift.ResolvedAt = now;
-        return new(200, "Gift processed.", Map(gift, now));
+        return new(200, "Gift processed.", Map(gift, now, isSent: false));
     }
 
     public async Task ExpireAsync(CancellationToken ct)
@@ -230,6 +259,8 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
 
         var item = new OrderItem { GameId = game.Id, ProductName = game.Title, ProductSlug = game.Slug, CreatedAt = now };
         var image = game.CoverImage;
+        var artwork = game.BannerImage ?? image;
+        DateTimeOffset? discountEndsAt = null;
         int[] includedDlcIds = [];
         if (query.OfferId is int offerId)
         {
@@ -242,6 +273,7 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
             item.ProductSlug = offer.Slug;
             item.BasePrice = item.FinalPrice = offer.Price;
             image = offer.ImageUrl ?? image;
+            artwork = offer.ImageUrl ?? artwork;
             includedDlcIds = offer.IncludedDlcs.Select(x => x.DlcOfferId).Distinct().ToArray();
         }
         else
@@ -256,9 +288,10 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
             item.FinalPrice = price.Price;
             item.DiscountAmount = item.BasePrice - item.FinalPrice;
             item.DiscountPercent = price.DiscountPercent;
+            discountEndsAt = price.DiscountEndsAt;
         }
 
-        return new Product(item, game.Slug, image, includedDlcIds);
+        return new Product(item, game.Slug, image, artwork, game.AgeRating, discountEndsAt, includedDlcIds);
     }
 
     private async Task<string?> CheckOwnershipAsync(Guid userId, OrderItem item, CancellationToken ct)
@@ -282,7 +315,7 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
 
     private static GiftResult Replay(Gift gift, string requestHash) =>
         gift.Order.RequestHash == requestHash
-            ? new(200, "Existing gift returned.", Map(gift, DateTimeOffset.UtcNow))
+            ? new(200, "Existing gift returned.", Map(gift, DateTimeOffset.UtcNow, isSent: true))
             : new(409, "The gift request ID was already used for a different order.");
 
     private static bool IsUniqueViolation(DbUpdateException exception) =>
@@ -292,11 +325,12 @@ public class GiftService(AppDbContext context, ILookupNormalizer normalizer, IHo
         ? "The recipient already owns this product."
         : "The recipient needs the base game to receive this add-on.";
 
-    private static GiftDto Map(Gift gift, DateTimeOffset now) => new(
+    private static GiftDto Map(Gift gift, DateTimeOffset now, bool isSent) => new(
         gift.OrderId, gift.Order.OrderNumber, gift.Order.Items.Single().ProductName, gift.GameSlug,
         gift.Image, gift.SenderName, gift.RecipientName, gift.Message, gift.Order.Total,
         gift.Order.CreatedAt, gift.DeliverAt, gift.ExpiresAt, gift.ResolvedAt,
-        gift.Decision ?? (gift.ExpiresAt <= now ? Expired : gift.DeliverAt > now ? "scheduled" : "pending"));
+        gift.Decision ?? (gift.ExpiresAt <= now ? Expired : gift.DeliverAt > now ? "scheduled" : "pending"), isSent);
 
-    private sealed record Product(OrderItem Item, string GameSlug, string? Image, int[] IncludedDlcIds);
+    private sealed record Product(OrderItem Item, string GameSlug, string? Image, string? Artwork,
+        string? AgeRating, DateTimeOffset? DiscountEndsAt, int[] IncludedDlcIds);
 }

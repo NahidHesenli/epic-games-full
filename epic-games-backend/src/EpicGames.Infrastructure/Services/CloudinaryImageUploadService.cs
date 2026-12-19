@@ -4,9 +4,8 @@ using SkiaSharp;
 
 namespace EpicGames.Infrastructure.Services;
 
-public class LocalImageUploadService : IImageUploadService
+public class CloudinaryImageUploadService(CloudinaryMediaStorage media) : IImageUploadService
 {
-    private readonly string _uploadRoot;
 
     private const int MaxFileSize = 8 * 1024 * 1024;
 
@@ -15,13 +14,6 @@ public class LocalImageUploadService : IImageUploadService
     private const long MaxPixels = 12_000_000;
 
     private static readonly SemaphoreSlim UploadLock = new(2, 2);
-
-    public LocalImageUploadService(string uploadRoot)
-    {
-        _uploadRoot = Path.GetFullPath(uploadRoot);
-
-        Directory.CreateDirectory(_uploadRoot);
-    }
 
     public async Task<ImageUploadResult> UploadAsync(
         Stream stream,
@@ -156,41 +148,20 @@ public class LocalImageUploadService : IImageUploadService
             }
 
             var fileName = $"{Guid.NewGuid():N}.webp";
-
-            var filePath = Path.Combine(
-                _uploadRoot,
-                fileName
-            );
-
-            var temporaryPath = filePath + ".tmp";
-
+            using var file = encoded.AsStream();
+            string url;
             try
             {
-                await File.WriteAllBytesAsync(
-                    temporaryPath,
-                    encoded.ToArray(),
-                    ct
-                );
-
-                ct.ThrowIfCancellationRequested();
-
-                File.Move(
-                    temporaryPath,
-                    filePath,
-                    overwrite: false
-                );
+                url = await media.UploadAsync(file, fileName, isVideo: false, ct);
             }
-            finally
+            catch (MediaStorageException error)
             {
-                if (File.Exists(temporaryPath))
-                {
-                    File.Delete(temporaryPath);
-                }
+                return Fail(error.StatusCode, error.Message);
             }
 
             var result = new UploadedImageDto(
                 fileName,
-                $"/uploads/{fileName}",
+                url,
                 "image/webp",
                 (long)encoded.Size,
                 width,

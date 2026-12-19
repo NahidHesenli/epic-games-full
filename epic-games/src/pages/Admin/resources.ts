@@ -221,4 +221,13 @@ export const promotions: Field[] = [
   dateTime("endsAt", "Ends at", true),
   flag("isEnabled", "Enabled", true)
 ];
+export const achievements: Field[] = [
+  text("title", "Title", 100),
+  long("description", "Description", 500),
+  select("metric", "Progress metric", [["sessions", "Sessions started"], ["play-seconds", "Play time (seconds)"]]),
+  number("target", "Required sessions or seconds", 1, 3600000, 1),
+  number("xp", "XP", 5, 200, 25, 5),
+  flag("hidden", "Hide details until unlocked"),
+  flag("isArchived", "Archived")
+];
 export const sectionItems = [lookup("gameId", "Game", "games", false, true), order];

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ChevronDown, SearchX, SlidersHorizontal, X } from "lucide-react";
 import BrowseFilters from "../../components/BrowseFilters/BrowseFilters";
@@ -38,13 +38,11 @@ function Browse() {
     sort: backendSort,
     page: requestedPage,
     pageSize: PAGE_SIZE,
-    ...(price === "discounted" ? {} : priceRange(price))
+    ...(price === "discounted" ? { discountedOnly: true } : priceRange(price))
   };
-  const { data, isLoading, isError, refetch } = useGetGamesQuery(queryArgs);
-  const visibleGames = useMemo(() => {
-    const games = (data?.items ?? []).map(toFeaturedGame);
-    return price === "discounted" ? games.filter((game) => (game.discount ?? 0) > 0) : games;
-  }, [data?.items, price]);
+  const { currentData: data, isFetching, isError, refetch } = useGetGamesQuery(queryArgs);
+  const isLoading = isFetching && !data;
+  const visibleGames = (data?.items ?? []).map(toFeaturedGame);
   const filters: BrowseFilterState = {
     search: searchParams.get("q") ?? "",
     price: price ? [price] : [],

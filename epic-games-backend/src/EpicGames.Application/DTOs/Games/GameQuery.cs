@@ -30,4 +30,5 @@ public string? Platform { get; set; }
 [StringLength(100)]
 public string? Feature { get; set; }
 public bool FreePromotionOnly { get; set; }
+    public bool DiscountedOnly { get; set; }
 }

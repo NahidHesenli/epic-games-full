@@ -1,15 +1,17 @@
 import MediaImage from "../MediaImage/MediaImage";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ImageOff, CheckCircle, ArrowUpRight } from "lucide-react";
+import { ImageOff, CheckCircle, ArrowUpRight, Trophy } from "lucide-react";
 import type { FeaturedGame } from "../../types/game";
+import type { AchievementGameSummary } from "../../features/achievements/achievementsApi";
 import { useLanguage } from "../../i18n/language";
 
 interface LibraryGameCardProps {
   game: FeaturedGame;
+  achievements?: AchievementGameSummary;
 }
 
-function LibraryGameCard({ game }: LibraryGameCardProps) {
+function LibraryGameCard({ game, achievements }: LibraryGameCardProps) {
   const { t } = useLanguage();
   const [failed, setFailed] = useState(false);
 
@@ -33,6 +35,12 @@ function LibraryGameCard({ game }: LibraryGameCardProps) {
           <CheckCircle size={15} />
           {t("Owned")}
         </div>
+        {achievements && (
+          <Link to={`/game/${game.slug}/achievements`} className="flex items-start gap-2 text-xs text-sky-300 hover:underline">
+            <Trophy size={14} className="shrink-0" />
+            {t("{unlocked} of {total} unlocked", { unlocked: achievements.unlocked, total: achievements.total })}
+          </Link>
+        )}
         <Link to={`/game/${game.slug}`} className="mt-auto flex items-center justify-center gap-2 rounded-lg border border-white/15 py-2.5 text-xs font-semibold hover:bg-white/10">
           {t("VIEW DETAILS")}
           <ArrowUpRight size={15} />

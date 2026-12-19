@@ -266,6 +266,8 @@ public static class DependencyInjection
 
         services.AddScoped<ICheckoutService, CheckoutService>();
         services.AddScoped<IGiftService, GiftService>();
+        services.AddScoped<IAchievementService, AchievementService>();
+        services.AddScoped<IGameReviewService, GameReviewService>();
         services.AddHostedService<GiftExpirationService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<ILibraryService, LibraryService>();

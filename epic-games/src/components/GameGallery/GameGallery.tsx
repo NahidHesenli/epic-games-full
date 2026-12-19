@@ -26,7 +26,12 @@ function GalleryImage({ src, className = "" }: { src: string; className?: string
 }
 
 function GalleryVideo({ src, poster, className, active = true }: { src: string; poster?: string; className: string; active?: boolean }) {
+  const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [failed, setFailed] = useState(false);
+  const streamed = /\.m3u8(?:[?#]|$)/i.test(src);
+  const screenshotPreview = src.startsWith("/catalog-previews/");
+  const previewLabel = src.startsWith("/catalog-previews/artwork/") ? "Artwork preview" : "Screenshot preview";
 
   useEffect(() => {
     const video = videoRef.current;
@@ -35,7 +40,55 @@ function GalleryVideo({ src, poster, className, active = true }: { src: string; 
     return () => video.pause();
   }, [active]);
 
-  return <video ref={videoRef} src={src} poster={poster} controls inert={!active} className={className} />;
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!active || !streamed || !video) return;
+
+    let attached = true;
+    let destroy: (() => void) | undefined;
+    const tryNativePlayback = () => {
+      if (!video.canPlayType("application/vnd.apple.mpegurl")) {
+        setFailed(true);
+        return;
+      }
+      video.src = src;
+      destroy = () => {
+        video.removeAttribute("src");
+        video.load();
+      };
+    };
+    void import("hls.js").then(({ default: Hls }) => {
+      if (!attached) return;
+      if (!Hls.isSupported()) {
+        tryNativePlayback();
+        return;
+      }
+      const player = new Hls({ enableWorker: false });
+      destroy = () => player.destroy();
+      player.on(Hls.Events.ERROR, (_, error) => {
+        if (error.fatal) setFailed(true);
+      });
+      player.attachMedia(video);
+      player.loadSource(src);
+    }).catch(() => {
+      if (attached) tryNativePlayback();
+    });
+    return () => {
+      attached = false;
+      destroy?.();
+    };
+  }, [active, src, streamed]);
+
+  if (failed) {
+    return <div className="grid h-full place-items-center px-6 text-center text-sm text-white/70">{t("This video could not be loaded.")}</div>;
+  }
+
+  return (
+    <div className="relative h-full w-full">
+      <video ref={videoRef} src={streamed ? undefined : src} poster={poster} controls preload={active ? "metadata" : "none"} inert={!active} playsInline onError={() => setFailed(true)} className={className} />
+      {screenshotPreview && <span className="pointer-events-none absolute left-3 top-3 rounded-md bg-black/80 px-2.5 py-1.5 text-xs font-medium text-white">{t(previewLabel)}</span>}
+    </div>
+  );
 }
 
 function GameGallery({ media, title }: GalleryProps) {

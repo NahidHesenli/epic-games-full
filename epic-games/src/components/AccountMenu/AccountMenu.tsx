@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { UserRound, ChevronDown, LibraryBig, Receipt, Heart, Gift, LogOut, Shield } from "lucide-react";
+import { UserRound, ChevronDown, LibraryBig, Receipt, Heart, Gift, LogOut, Shield, Trophy } from "lucide-react";
 import { useAppSelector, useAppDispatch } from "../../app/hooks";
 import { endBackendSession } from "../../app/store";
 import { useLanguage } from "../../i18n/language";
@@ -15,6 +15,11 @@ const menuItems = [
     label: "My Library",
     path: "/library",
     icon: LibraryBig
+  },
+  {
+    label: "My Achievements",
+    path: "/achievements",
+    icon: Trophy
   },
   {
     label: "Transactions",

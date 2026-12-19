@@ -232,9 +232,18 @@ export interface GiftQuote {
   gameSlug: string;
   image: string | null;
   price: number;
-  checkoutEnabled: boolean;
+  artwork: string | null;
+  ageRating: string | null;
+  originalPrice: number;
+  discountPercent: number;
+  discountEndsAt: string | null;
+}
+export interface GiftRecipient {
+  id: string;
+  displayName: string;
 }
 export type GiftStatus = "pending" | "scheduled" | "accepted" | "declined" | "expired" | "already-owned" | "unavailable";
+export type GiftView = "all" | "unopened" | "received" | "sent";
 export interface StoreGift {
   id: string;
   orderNumber: string;
@@ -250,6 +259,7 @@ export interface StoreGift {
   expiresAt: string;
   resolvedAt: string | null;
   status: GiftStatus;
+  isSent: boolean;
 }
 export interface GiftResult {
   message: string;
@@ -257,12 +267,11 @@ export interface GiftResult {
 }
 export interface SendGiftRequest extends GiftProduct {
   requestId: string;
-  recipientEmail: string;
+  recipientId: string;
   message?: string;
   deliverAt?: string;
   expectedPrice: number;
   acceptedTerms: boolean;
-  simulatePayment: boolean;
 }
 export interface CheckoutResult {
   succeeded: boolean;

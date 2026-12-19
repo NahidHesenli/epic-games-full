@@ -9,6 +9,8 @@ import { useLanguage } from "./i18n/language";
 const Discover = lazy(() => import("./pages/Discover/Discover"));
 const Browse = lazy(() => import("./pages/Browse/Browse"));
 const GameDetails = lazy(() => import("./pages/GameDetails/GameDetails"));
+const GameAchievements = lazy(() => import("./pages/Achievements/GameAchievements"));
+const Achievements = lazy(() => import("./pages/Achievements/Achievements"));
 const Wishlist = lazy(() => import("./pages/Wishlist/Wishlist"));
 const Gifts = lazy(() => import("./pages/Gifts/Gifts"));
 const SendGift = lazy(() => import("./pages/Gifts/SendGift"));
@@ -40,6 +42,7 @@ function App() {
           <Route index element={<Discover />} />
           <Route path="browse" element={<Browse />} />
           <Route path="game/:slug" element={<GameDetails />} />
+          <Route path="game/:slug/achievements" element={<GameAchievements />} />
           <Route path="news" element={<News />} />
           <Route path="news/:slug" element={<NewsDetails />} />
           <Route path="distribute" element={<Distribute />} />
@@ -51,6 +54,7 @@ function App() {
             <Route path="checkout" element={<Checkout />} />
             <Route path="order-success/:orderId" element={<OrderSuccess />} />
             <Route path="library" element={<Library />} />
+            <Route path="achievements" element={<Achievements />} />
             <Route path="account" element={<Account />} />
             <Route path="orders" element={<OrderHistory />} />
           </Route>

@@ -53,6 +53,12 @@ const faqs = [
     category: "Security",
     question: "Is my password stored?",
     answer: "Passwords are handled by the account service and are never stored in the browser."
+  },
+  {
+    id: 8,
+    category: "Games",
+    question: "Report a game",
+    answer: "Copy the game page link and include it with a description of the issue when you contact the store administrator."
   }
 ];
 
@@ -61,7 +67,7 @@ function Support() {
   const [params, setParams] = useSearchParams();
 
   const [search, setSearch] = useState(params.get("q") ?? "");
-  const [opened, setOpened] = useState<number | null>(null);
+  const [opened, setOpened] = useState<number | null>(params.get("q") === t("Report a game") ? 8 : null);
 
   const category = params.get("category") ?? "All";
 

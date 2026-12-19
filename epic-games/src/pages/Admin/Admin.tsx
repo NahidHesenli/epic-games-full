@@ -23,7 +23,7 @@ import useDebounce from "../../hooks/useDebounce";
 import { AdminDialog, AdminForm } from "./AdminForm";
 import { errorMessage, rowLabel, useAdminAccessQuery, useAdminReadQuery, useAdminWriteMutation } from "../../features/admin/adminApi";
 import type { Listing, RecordRow, Row } from "../../features/admin/adminApi";
-import { lookup, offers, promotions, resources, sectionItems } from "./resources";
+import { achievements, lookup, offers, promotions, resources, sectionItems } from "./resources";
 import type { Resource } from "./resources";
 import {
   actionsClass,
@@ -193,11 +193,11 @@ function ManageGame() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:tracking-tight [&_h1]:wrap-anywhere sm:[&_h1]:text-4xl [&_p]:mt-1.5 [&_p]:text-white/65">
         <div>
           <h1>{rowLabel(game)}</h1>
-          <p>Manage offers, discounts and catalog attributes.</p>
+          <p>Manage offers, discounts, achievements and catalog attributes.</p>
         </div>
       </div>
       <div className="mb-5 flex flex-wrap gap-2">
-        {["offers", "promotions", "attributes"].map((name) => (
+        {["offers", "promotions", "achievements", "attributes"].map((name) => (
           <button type="button" aria-pressed={tab === name} className={buttonClass} key={name} onClick={() => setTab(name)}>
             {name[0].toUpperCase() + name.slice(1)}
           </button>
@@ -212,6 +212,8 @@ function ManageGame() {
           resource={
             tab === "offers"
               ? { path: `${path}/offers`, title: "Offers", singular: "offer", fields: offers, publish: true, description: "Publish editions and DLC here. To discount the base game, open Promotions." }
+              : tab === "achievements"
+                ? { path: `${path}/achievements`, title: "Achievements", singular: "achievement", fields: achievements, description: "Set session or play-time goals and XP. Archiving preserves existing unlocks." }
               : { path: `${path}/promotions`, title: "Promotions", singular: "promotion", fields: promotions, disable: true, description: "Set the base-game discount and its dates. Enabled discounts apply during that period in the store and cart." }
           }
         />
@@ -300,6 +302,8 @@ function recordStatus(row: RecordRow) {
 }
 
 function recordMeta(row: RecordRow) {
+  if (typeof row.xp === "number" && typeof row.target === "number")
+    return `${row.xp} XP · ${row.target} ${row.metric === "sessions" ? "sessions" : "seconds"}${row.hidden ? " · Hidden" : ""}`;
   if (typeof row.total === "number")
     return new Intl.NumberFormat("en-US", { style: "currency", currency: String(row.currency ?? "USD") }).format(row.total);
   if (typeof row.basePrice === "number") return `$${row.basePrice.toFixed(2)}`;

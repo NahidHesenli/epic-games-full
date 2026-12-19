@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle, ImageOff, PlusCircle } from "lucide-react";
+import { Bookmark, ImageOff } from "lucide-react";
 import MediaImage from "../MediaImage/MediaImage";
 import type { FeaturedGame } from "../../types/game";
 import { formatPrice } from "../../utils/formatPrice";
@@ -11,6 +11,7 @@ function GameCard({ game }: { game: FeaturedGame }) {
   const { t } = useLanguage();
   const [imageError, setImageError] = useState(false);
   const { wished, toggle, isLoading } = useWishlistAction(game.id, `/game/${game.slug}`);
+  const wishlistLabel = t(wished ? "Remove from wishlist" : "Add to wishlist");
 
   return (
     <article className="group relative min-w-0">
@@ -31,18 +32,19 @@ function GameCard({ game }: { game: FeaturedGame }) {
           <div className="flex flex-wrap items-center gap-2">
             {!!game.discount && <span className="rounded-md bg-epic-blue px-2 py-1 text-xs font-semibold text-black">-{game.discount}%</span>}
             {game.originalPrice !== undefined && game.originalPrice > game.price && <span className="text-sm text-white/45 line-through">{formatPrice(game.originalPrice)}</span>}
-            <span className="text-sm font-medium">{game.releaseStatus === "upcoming" ? t("Coming Soon") : game.releaseStatus === "pre-purchase" ? `Pre-Purchase · ${formatPrice(game.price)}` : formatPrice(game.price)}</span>
+            <span className="text-sm font-medium">{game.releaseStatus === "upcoming" ? t("Coming Soon") : game.releaseStatus === "pre-purchase" ? `${t("Pre-Purchase")} · ${formatPrice(game.price)}` : formatPrice(game.price)}</span>
           </div>
         </div>
       </Link>
       <button
         type="button"
-        aria-label={wished ? t("Remove from wishlist") : t("Add to wishlist")}
+        aria-label={wishlistLabel}
+        title={wishlistLabel}
         aria-pressed={wished}
         disabled={isLoading}
         onClick={toggle}
-        className={`absolute right-3 top-3 z-10 rounded-full bg-black/70 p-1.5 transition-all hover:scale-110 ${wished ? "opacity-100" : "opacity-100 lg:opacity-0 lg:group-hover:opacity-100"}`}>
-        {wished ? <CheckCircle size={22} /> : <PlusCircle size={22} />}
+        className={`absolute right-2 top-2 z-10 grid size-9 place-items-center rounded-lg border border-white/25 bg-black/70 transition-colors hover:bg-black/90 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:right-3 sm:top-3 ${wished ? "opacity-100" : "opacity-100 lg:opacity-0 lg:group-hover:opacity-100"}`}>
+        <Bookmark size={19} fill={wished ? "currentColor" : "none"} aria-hidden="true" />
       </button>
     </article>
   );

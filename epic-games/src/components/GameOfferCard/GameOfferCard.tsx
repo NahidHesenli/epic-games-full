@@ -37,8 +37,8 @@ function GameOfferCard({ offer, gamePath, giftable }: { offer: GameOffer; gamePa
               {owned ? t("IN LIBRARY") : inCart ? t("VIEW IN CART") : t("ADD TO CART")}
             </button>
             {giftable && offer.price > 0 && (
-              <Link className="rounded-lg border border-white/30 px-4 py-2 text-xs font-semibold hover:bg-white/10" to={`/gifts/send?gameId=${offer.gameId}&offerId=${offer.id}`}>
-                {t("Buy as a gift")}
+              <Link className="rounded-lg border border-white/30 px-4 py-2 text-xs font-semibold hover:bg-white/10" to={{ search: `?gift=${offer.id}` }} preventScrollReset>
+                {t("Gift")}
               </Link>
             )}
           </div>

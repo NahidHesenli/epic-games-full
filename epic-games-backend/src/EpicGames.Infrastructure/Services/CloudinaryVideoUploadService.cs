@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 
 namespace EpicGames.Infrastructure.Services;
 
-public class LocalVideoUploadService(string uploadRoot)
+public class CloudinaryVideoUploadService(CloudinaryMediaStorage media)
 {
     public const int MaxFileSizeMb = 100;
     public const int MaxFileSize = MaxFileSizeMb * 1024 * 1024;
@@ -16,33 +16,15 @@ public class LocalVideoUploadService(string uploadRoot)
         }
 
         var header = new byte[4096];
+        var start = stream.Position;
         var headerLength = await stream.ReadAtLeastAsync(header, header.Length, false, ct);
         if (!HasVideoSignature(header.AsSpan(0, headerLength), extension))
         {
             return null;
         }
 
-        var fileName = $"{Guid.NewGuid():N}{extension}";
-        var path = Path.Combine(uploadRoot, fileName);
-        var temporaryPath = path + ".tmp";
-
-        try
-        {
-            await using (var output = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920, useAsync: true))
-            {
-                await output.WriteAsync(header.AsMemory(0, headerLength), ct);
-                await stream.CopyToAsync(output, ct);
-            }
-
-            ct.ThrowIfCancellationRequested();
-            File.Move(temporaryPath, path);
-        }
-        finally
-        {
-            File.Delete(temporaryPath);
-        }
-
-        return $"/uploads/{fileName}";
+        stream.Position = start;
+        return await media.UploadAsync(stream, $"{Guid.NewGuid():N}{extension}", isVideo: true, ct);
     }
 
     private static bool HasVideoSignature(ReadOnlySpan<byte> header, string extension)

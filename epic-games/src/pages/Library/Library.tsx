@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { LibraryBig, Search, SearchX, X } from "lucide-react";
+import { LibraryBig, Search, SearchX, Trophy, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import EmptyState from "../../components/EmptyState/EmptyState";
 import LibraryGameCard from "../../components/LibraryGameCard/LibraryGameCard";
 import Pagination from "../../components/Pagination/Pagination";
 import { useGetLibraryQuery } from "../../services/backendApi";
+import { useGetAchievementProfileQuery } from "../../features/achievements/achievementsApi";
 import { backendMediaUrl } from "../../utils/backendMedia";
 import type { FeaturedGame } from "../../types/game";
 import { useLanguage } from "../../i18n/language";
@@ -14,6 +16,7 @@ function Library() {
   const [sort, setSort] = useState("recent");
   const [page, setPage] = useState(1);
   const { data, isLoading, isError, refetch } = useGetLibraryQuery({ search: search.trim() || undefined, sort, page, pageSize: 20 });
+  const { data: achievements } = useGetAchievementProfileQuery(undefined);
   if (isLoading) return <div className="h-96 animate-pulse rounded-xl bg-white/5" />;
   if (isError)
     return (
@@ -25,6 +28,7 @@ function Library() {
       </div>
     );
   const items = data?.items ?? [];
+  const achievementsByGame = new Map(achievements?.games.map((game) => [game.gameId, game]));
   const games: FeaturedGame[] = items.map((item) => ({
     id: item.gameId,
     slug: item.slug,
@@ -39,7 +43,12 @@ function Library() {
   }));
   return (
     <div className="pb-20">
-      <h1 className="mb-10 text-3xl font-bold tracking-tight sm:text-4xl xl:text-5xl">{t("My Library")}</h1>
+      <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl xl:text-5xl">{t("My Library")}</h1>
+        <Link to="/achievements" className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2.5 text-sm font-medium hover:bg-white/15">
+          <Trophy size={17} /> {t("My Achievements")}
+        </Link>
+      </div>
       {(data?.totalCount ?? 0) === 0 && !search ? (
         <EmptyState icon={LibraryBig} title={t("Your library is empty")} description={t("Purchase or claim games to start building your collection.")} />
       ) : (
@@ -87,7 +96,7 @@ function Library() {
             <>
               <div className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
                 {games.map((game) => (
-                  <LibraryGameCard key={game.id} game={game} />
+                  <LibraryGameCard key={game.id} game={game} achievements={achievementsByGame.get(game.id)} />
                 ))}
               </div>
               <Pagination page={data?.page ?? page} totalPages={Math.max(1, data?.totalPages ?? 1)} onChange={setPage} />

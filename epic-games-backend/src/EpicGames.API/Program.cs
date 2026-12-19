@@ -157,26 +157,21 @@ builder.Services.AddInfrastructure(
     builder.Configuration
 );
 
-var dataRoot = builder.Configuration["Storage:DataPath"];
-if (string.IsNullOrWhiteSpace(dataRoot))
+var storagePath = builder.Configuration["Storage:DataPath"];
+if (!string.IsNullOrWhiteSpace(storagePath))
 {
-    dataRoot = Path.Combine(builder.Environment.ContentRootPath, "App_Data");
-}
-else
-{
-    var keyDirectory = Directory.CreateDirectory(Path.Combine(dataRoot, "keys"));
+    var keyDirectory = Directory.CreateDirectory(Path.Combine(storagePath, "keys"));
     builder.Services.AddDataProtection()
         .PersistKeysToFileSystem(keyDirectory)
         .SetApplicationName("EpicGames");
 }
-var uploadRoot = Path.Combine(dataRoot, "uploads");
+var legacyMediaPath = builder.Configuration["Storage:LegacyMediaPath"];
+if (string.IsNullOrWhiteSpace(legacyMediaPath) && Path.IsPathFullyQualified(storagePath ?? ""))
+    legacyMediaPath = Path.Combine(storagePath!, "uploads");
 
-Directory.CreateDirectory(uploadRoot);
-
-builder.Services.AddSingleton<IImageUploadService>(
-    new LocalImageUploadService(uploadRoot)
-);
-builder.Services.AddSingleton(new LocalVideoUploadService(uploadRoot));
+builder.Services.AddSingleton<CloudinaryMediaStorage>();
+builder.Services.AddSingleton<IImageUploadService, CloudinaryImageUploadService>();
+builder.Services.AddSingleton<CloudinaryVideoUploadService>();
 
 string? emailPickupRoot =
     builder.Environment.IsDevelopment()
@@ -231,27 +226,22 @@ var uploadContentTypes =
         }
     );
 
-app.UseStaticFiles(new StaticFileOptions
+// Serve older media from an explicitly configured directory during migration.
+if (Path.IsPathFullyQualified(legacyMediaPath ?? "") && Directory.Exists(legacyMediaPath))
 {
-    FileProvider = new PhysicalFileProvider(uploadRoot),
-
-    RequestPath = "/uploads",
-
-    ContentTypeProvider = uploadContentTypes,
-
-    ServeUnknownFileTypes = false,
-
-    OnPrepareResponse = context =>
+    app.UseStaticFiles(new StaticFileOptions
     {
-        context.Context.Response.Headers[
-            "X-Content-Type-Options"
-        ] = "nosniff";
-
-        context.Context.Response.Headers[
-            "Cache-Control"
-        ] = "public, max-age=86400";
-    }
-});
+        FileProvider = new PhysicalFileProvider(legacyMediaPath!),
+        RequestPath = "/uploads",
+        ContentTypeProvider = uploadContentTypes,
+        ServeUnknownFileTypes = false,
+        OnPrepareResponse = context =>
+        {
+            context.Context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+            context.Context.Response.Headers["Cache-Control"] = "public, max-age=86400";
+        }
+    });
+}
 
 app.UseRouting();
 if (allowedOrigins.Length > 0)
@@ -309,7 +299,30 @@ if (builder.Configuration.GetValue<bool>("seed-roles"))
     return;
 }
 
-// Catalog Seeder
+// Catalog Seeders
+
+if (builder.Configuration.GetValue<bool>("seed-store-catalog"))
+{
+    if (!runningMaintenance)
+        throw new InvalidOperationException("Store catalog seeding requires Development or Maintenance:EnableCli.");
+
+    await using var scope = app.Services.CreateAsyncScope();
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await StoreCatalogSeeder.SeedAsync(context, Path.Combine(app.Environment.ContentRootPath, "SeedData", "store-catalog.json"));
+    return;
+}
+
+if (builder.Configuration.GetValue<bool>("seed-achievements"))
+{
+    if (!app.Environment.IsDevelopment())
+        throw new InvalidOperationException("Local achievement seeding requires Development.");
+
+    await using var scope = app.Services.CreateAsyncScope();
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var seeded = await AchievementSeeder.SeedAsync(context);
+    Console.WriteLine($"Achievement sets created: {seeded}.");
+    return;
+}
 
 if (builder.Configuration.GetValue<bool>("seed-catalog"))
 {

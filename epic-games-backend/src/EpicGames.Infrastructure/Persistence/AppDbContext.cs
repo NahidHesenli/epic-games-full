@@ -54,6 +54,10 @@ public DbSet<NewsArticle> NewsArticles
 
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<Gift> Gifts => Set<Gift>();
+    public DbSet<Achievement> Achievements => Set<Achievement>();
+    public DbSet<AchievementProgress> AchievementProgress => Set<AchievementProgress>();
+    public DbSet<AchievementUnlock> AchievementUnlocks => Set<AchievementUnlock>();
+    public DbSet<GameReview> GameReviews => Set<GameReview>();
 
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 

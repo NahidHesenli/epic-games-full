@@ -15,6 +15,7 @@ export interface GamesQuery {
   page?: number;
   pageSize?: number;
   freePromotionOnly?: boolean;
+  discountedOnly?: boolean;
 }
 
 export function toFeaturedGame(game: BackendGame | HomepageGame): FeaturedGame {

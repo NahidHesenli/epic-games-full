@@ -13,11 +13,13 @@ namespace EpicGames.API.Controllers;
 public class GiftsController(IGiftService service) : ControllerBase
 {
     [HttpGet]
-    public async Task<IActionResult> List([FromQuery] bool sent, [FromQuery, Range(1, int.MaxValue)] int page = 1,
+    public async Task<IActionResult> List([FromQuery] bool sent, [FromQuery] GiftListView? view = null,
+        [FromQuery, Range(1, int.MaxValue)] int page = 1,
         [FromQuery, Range(1, 50)] int pageSize = 12, CancellationToken ct = default)
     {
         if (!TryGetUserId(out var userId)) return Unauthorized();
-        return Ok(await service.ListAsync(userId, sent, page, pageSize, ct));
+        var filter = view ?? (sent ? GiftListView.Sent : GiftListView.Received);
+        return Ok(await service.ListAsync(userId, filter, page, pageSize, ct));
     }
 
     [HttpGet("quote")]
@@ -25,6 +27,17 @@ public class GiftsController(IGiftService service) : ControllerBase
     {
         var quote = await service.QuoteAsync(query, ct);
         return quote is null ? NotFound(new { message = "This product is unavailable for gifting." }) : Ok(quote);
+    }
+
+    [HttpPost("recipient")]
+    [EnableRateLimiting("gift-send")]
+    public async Task<IActionResult> FindRecipient(GiftRecipientRequest request, CancellationToken ct)
+    {
+        if (!TryGetUserId(out var userId)) return Unauthorized();
+        var recipient = await service.FindRecipientAsync(userId, request.Recipient, ct);
+        return recipient is null
+            ? NotFound(new { message = "No unique recipient found. Check the name or use their account email." })
+            : Ok(recipient);
     }
 
     [HttpGet("pending-count")]

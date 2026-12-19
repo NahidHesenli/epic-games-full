@@ -1,6 +1,6 @@
 import MediaImage from "../MediaImage/MediaImage";
 import { useEffect, useState } from "react";
-import { PlusCircle, CheckCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import { Bookmark, ChevronLeft, ChevronRight, Gift } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useGetFeaturedGamesQuery } from "../../features/games/gamesApi";
 import useWishlistAction from "../../hooks/useWishlistAction";
@@ -15,14 +15,14 @@ function HeroSlider() {
   const { data: games = [], isLoading, isError, refetch } = useGetFeaturedGamesQuery();
 
   const [slide, setSlide] = useState({ index: 0, elapsedMs: 0 });
-  const [paused, setPaused] = useState(false);
+  const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
   const activeIndex = slide.index < games.length ? slide.index : 0;
   const progress = (slide.elapsedMs / SLIDE_DURATION) * 100;
   const selectedGame = games[activeIndex];
   const { wished: isWishlisted, toggle: toggleWishlist, isLoading: wishlistBusy } = useWishlistAction(selectedGame?.id ?? 0, selectedGame ? `/game/${selectedGame.slug}` : "/");
 
   useEffect(() => {
-    if (paused || games.length < 2) return;
+    if (hasKeyboardFocus || games.length < 2) return;
 
     const interval = window.setInterval(() => {
       setSlide((previous) => {
@@ -37,7 +37,7 @@ function HeroSlider() {
     }, PROGRESS_INTERVAL);
 
     return () => window.clearInterval(interval);
-  }, [paused, games.length]);
+  }, [hasKeyboardFocus, games.length]);
 
   const selectGame = (index: number) => {
     setSlide({ index, elapsedMs: 0 });
@@ -71,25 +71,30 @@ function HeroSlider() {
 
   if (!game) return null;
 
+  const gamePath = `/game/${game.slug}`;
+  const primaryLabel = game.releaseStatus === "upcoming" ? "Learn More"
+    : game.releaseStatus === "pre-purchase" ? "Pre-Purchase"
+      : game.price === 0 ? "Play Now"
+        : game.discount ? "Save Now" : "Buy Now";
+  const wishlistLabel = t(isWishlisted ? "Remove from wishlist" : "Add to wishlist");
+  const heroAction = "pointer-events-auto grid size-11 shrink-0 place-items-center rounded-lg border border-white/25 bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:size-12";
+
   return (
     <section className="flex flex-col gap-4 lg:flex-row">
       <div
-        className="group relative flex min-h-[280px] flex-1 items-end overflow-hidden rounded-2xl bg-[#202024] sm:aspect-[2/1] md:aspect-auto md:min-h-[400px] lg:aspect-video lg:min-h-0"
-
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
+        className="relative flex min-h-[280px] flex-1 items-end overflow-hidden rounded-2xl bg-[#202024] sm:aspect-[2/1] md:aspect-auto md:min-h-[400px] lg:aspect-video lg:min-h-0"
+        onFocusCapture={(event) => setHasKeyboardFocus(event.target.matches(":focus-visible"))}
         onBlurCapture={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
-            setPaused(false);
+            setHasKeyboardFocus(false);
           }
         }}>
-        <div className="absolute inset-0">
+        <div className="absolute inset-0" aria-hidden="true">
           {games.map((item, index) => (
             <MediaImage
               key={item.id}
               src={item.banner}
-              alt={activeIndex === index ? item.title : ""}
+              alt=""
               className={`absolute inset-0 h-full
                                 w-full object-cover
                                 transition-opacity duration-700
@@ -99,7 +104,8 @@ function HeroSlider() {
         </div>
         <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/25 to-transparent md:block" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent md:from-black/70 md:via-transparent" />
-        <div key={game.id} className="relative z-10 flex w-full animate-slide-content flex-col items-start gap-2 px-4 pt-16 pb-4 md:absolute md:bottom-0 md:left-0 md:max-w-[450px] md:gap-4 md:p-6 xl:p-10">
+        <Link to={gamePath} aria-label={game.title} className="absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white" />
+        <div key={game.id} className="pointer-events-none relative z-10 flex w-full animate-slide-content flex-col items-start gap-2 px-4 pt-16 pb-4 md:absolute md:bottom-0 md:left-0 md:max-w-[450px] md:gap-4 md:p-6 xl:p-10">
           <h2 className="text-xl font-black uppercase leading-tight md:text-3xl xl:text-5xl">{game.title}</h2>
           <span className="text-xs font-semibold tracking-wide">{t(game.status)}</span>
           <p className="line-clamp-2 text-sm leading-relaxed text-white/90 md:line-clamp-none xl:text-base">{game.description}</p>
@@ -113,12 +119,16 @@ function HeroSlider() {
             <span className="text-base font-medium">{game.price === 0 ? t("Free") : t("Starting at {price}", { price: formatPrice(game.price) })}</span>
           )}
           <div className="flex flex-wrap items-center gap-3">
-            <Link to={`/game/${game.slug}`} className="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black transition-colors hover:bg-[#dedede] md:px-7 md:py-3.5">
-              {game.price === 0 ? t("Play Now") : t("Buy Now")}
+            <Link to={gamePath} className="pointer-events-auto flex min-h-11 items-center rounded-lg bg-white px-4 text-sm font-semibold text-black transition-colors hover:bg-[#dedede] md:min-h-12 md:px-7">
+              {t(primaryLabel)}
             </Link>
-            <button type="button" aria-pressed={isWishlisted} disabled={wishlistBusy} onClick={() => void toggleWishlist()} className="flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-white/15">
-              {isWishlisted ? <CheckCircle size={19} /> : <PlusCircle size={19} />}
-              {isWishlisted ? t("In Wishlist") : t("Add to Wishlist")}
+            {game.releaseStatus === "released" && game.price > 0 && (
+              <Link to={`${gamePath}?gift=base`} aria-label={t("Gift")} title={t("Gift")} className={heroAction}>
+                <Gift size={19} aria-hidden="true" />
+              </Link>
+            )}
+            <button type="button" aria-label={wishlistLabel} title={wishlistLabel} aria-pressed={isWishlisted} disabled={wishlistBusy} onClick={toggleWishlist} className={`${heroAction} aria-pressed:border-white/60 aria-pressed:bg-white/25 disabled:opacity-50`}>
+              <Bookmark size={19} fill={isWishlisted ? "currentColor" : "none"} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -148,7 +158,8 @@ function HeroSlider() {
                                 ${isActive ? "bg-[#242428]" : "hover:bg-[#202024]"}`}>
               {isActive && (
                 <div
-                  className="absolute inset-y-0 left-0 bg-white/10"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 bg-white/10"
                   style={{
                     width: `${progress}%`
                   }}

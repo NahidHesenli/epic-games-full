@@ -22,6 +22,117 @@ namespace EpicGames.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("EpicGames.Domain.Entities.Achievement", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("Hidden")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Metric")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("Target")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("Xp")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GameId", "IsArchived");
+
+                    b.ToTable("Achievements", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Achievements_Target", "\"Target\" > 0 AND \"Metric\" IN ('sessions', 'play-seconds')");
+
+                            t.HasCheckConstraint("CK_Achievements_Xp", "\"Xp\" BETWEEN 5 AND 200 AND \"Xp\" % 5 = 0");
+                        });
+                });
+
+            modelBuilder.Entity("EpicGames.Domain.Entities.AchievementProgress", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("LastPlayedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("PlatinumAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("PlaySeconds")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid?>("SessionId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Sessions")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset?>("StartedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("UserId", "GameId");
+
+                    b.HasIndex("GameId");
+
+                    b.ToTable("AchievementProgress", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AchievementProgress_Session", "(\"SessionId\" IS NULL) = (\"StartedAt\" IS NULL)");
+
+                            t.HasCheckConstraint("CK_AchievementProgress_Values", "\"Sessions\" >= 0 AND \"PlaySeconds\" >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("EpicGames.Domain.Entities.AchievementUnlock", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("AchievementId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("UnlockedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Xp")
+                        .HasColumnType("integer");
+
+                    b.HasKey("UserId", "AchievementId");
+
+                    b.HasIndex("AchievementId");
+
+                    b.HasIndex("UserId", "UnlockedAt");
+
+                    b.ToTable("AchievementUnlocks", (string)null);
+                });
+
             modelBuilder.Entity("EpicGames.Domain.Entities.Cart", b =>
                 {
                     b.Property<int>("Id")
@@ -464,6 +575,50 @@ namespace EpicGames.Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("CK_GamePromotions_Dates", "\"EndsAt\" > \"StartsAt\"");
 
                             t.HasCheckConstraint("CK_GamePromotions_Discount", "\"DiscountPercent\" BETWEEN 1 AND 100");
+                        });
+                });
+
+            modelBuilder.Entity("EpicGames.Domain.Entities.GameReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasMaxLength(1200)
+                        .HasColumnType("character varying(1200)");
+
+                    b.Property<int>("GameId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("integer");
+
+                    b.Property<string[]>("Tags")
+                        .IsRequired()
+                        .HasColumnType("text[]");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("GameId", "UpdatedAt");
+
+                    b.HasIndex("GameId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("GameReviews", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_GameReviews_Score", "\"Score\" BETWEEN 1 AND 5");
                         });
                 });
 
@@ -1405,6 +1560,49 @@ namespace EpicGames.Infrastructure.Persistence.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("EpicGames.Domain.Entities.Achievement", b =>
+                {
+                    b.HasOne("EpicGames.Domain.Entities.Game", "Game")
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Game");
+                });
+
+            modelBuilder.Entity("EpicGames.Domain.Entities.AchievementProgress", b =>
+                {
+                    b.HasOne("EpicGames.Domain.Entities.Game", null)
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EpicGames.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("EpicGames.Domain.Entities.AchievementUnlock", b =>
+                {
+                    b.HasOne("EpicGames.Domain.Entities.Achievement", "Achievement")
+                        .WithMany()
+                        .HasForeignKey("AchievementId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EpicGames.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Achievement");
+                });
+
             modelBuilder.Entity("EpicGames.Domain.Entities.Cart", b =>
                 {
                     b.HasOne("EpicGames.Infrastructure.Identity.ApplicationUser", null)
@@ -1512,6 +1710,21 @@ namespace EpicGames.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Game");
+                });
+
+            modelBuilder.Entity("EpicGames.Domain.Entities.GameReview", b =>
+                {
+                    b.HasOne("EpicGames.Domain.Entities.Game", null)
+                        .WithMany()
+                        .HasForeignKey("GameId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EpicGames.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("EpicGames.Domain.Entities.Gift", b =>

@@ -12,9 +12,9 @@ public class UploadVideoRequest
 [ApiController]
 [Authorize(Roles = "Admin")]
 [Route("api/admin/videos")]
-public class AdminVideosController(LocalVideoUploadService uploads) : ControllerBase
+public class AdminVideosController(CloudinaryVideoUploadService uploads) : ControllerBase
 {
-    private const int MaxRequestSize = LocalVideoUploadService.MaxFileSize + 1024 * 1024;
+    private const int MaxRequestSize = CloudinaryVideoUploadService.MaxFileSize + 1024 * 1024;
 
     [HttpPost("upload")]
     [Consumes("multipart/form-data")]
@@ -28,16 +28,22 @@ public class AdminVideosController(LocalVideoUploadService uploads) : Controller
             return BadRequest(new { message = "Select a video." });
         }
 
-        if (file.Length > LocalVideoUploadService.MaxFileSize)
+        if (file.Length > CloudinaryVideoUploadService.MaxFileSize)
         {
-            return StatusCode(413, new { message = $"Maximum video size is {LocalVideoUploadService.MaxFileSizeMb} MB." });
+            return StatusCode(413, new { message = $"Maximum video size is {CloudinaryVideoUploadService.MaxFileSizeMb} MB." });
         }
 
         await using var stream = file.OpenReadStream();
-        var url = await uploads.UploadAsync(stream, file.FileName, ct);
-
-        return url is null
-            ? StatusCode(415, new { message = "Select a valid MP4 or WebM video." })
-            : Created(url, new { video = new { url } });
+        try
+        {
+            var url = await uploads.UploadAsync(stream, file.FileName, ct);
+            return url is null
+                ? StatusCode(415, new { message = "Select a valid MP4 or WebM video." })
+                : Created(url, new { video = new { url } });
+        }
+        catch (MediaStorageException error)
+        {
+            return StatusCode(error.StatusCode, new { message = error.Message });
+        }
     }
 }

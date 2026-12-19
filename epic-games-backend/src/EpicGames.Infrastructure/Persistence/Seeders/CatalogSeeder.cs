@@ -173,6 +173,10 @@ public static class CatalogSeeder
         }
 
         await context.SaveChangesAsync(cancellationToken);
+        if (includeDemoContent)
+        {
+            await AchievementSeeder.SeedAsync(context, cancellationToken);
+        }
 
         await transaction.CommitAsync(cancellationToken);
 

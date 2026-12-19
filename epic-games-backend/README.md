@@ -13,8 +13,15 @@ dotnet tool restore --tool-manifest dotnet-tools.json
 dotnet ef database update --project src/EpicGames.Infrastructure --startup-project src/EpicGames.API
 dotnet run --project src/EpicGames.API --launch-profile http -- --seed-roles=true
 dotnet run --project src/EpicGames.API --launch-profile http -- --seed-catalog=true --seed-demo-content=true
+dotnet run --project src/EpicGames.API --launch-profile http -- --seed-store-catalog=true
 dotnet run --project src/EpicGames.API --launch-profile http
 ```
+
+`--seed-store-catalog=true` əmri `SeedData/store-catalog.json` faylındakı oyunları, mediaya aid keçidləri, paketləri və kampaniyaları əlavə edir. Təkrar icrada mövcud oyunlar və kampaniya tarixləri qorunur. Kataloq videoları Epic Games Store və nəşriyyatçıların açıq media keçidlərindən açılır.
+
+### Lokal achievements
+
+Miqrasiyalardan sonra mövcud kataloqa başlanğıc nailiyyətlərini əlavə etmək üçün `dotnet run --project src/EpicGames.API --launch-profile http -- --seed-achievements=true` əmrini işlət. Demo kataloq seed-i də bu dəstləri yaradır. Oyunu kitabxanaya əlavə et və oyun səhifəsində **Achievements → Start session** seç. Sessiyanı bitirdikdə server oyun vaxtını hesablayır. Admin panelində **Games → oyun → Achievements** bölməsindən hədəfləri və XP-ni idarə etmək olur.
 
 EF komandasını Development mühitində işə sal və ya konfiqurasiyanı environment ilə ver. SDK `global.json` faylında göstərilib. Development API `http://localhost:5214`, Swagger `/swagger`, hazırlıq yoxlaması `/api/health`. Development məktubları `src/EpicGames.API/App_Data/mail` altına yazılır.
 
@@ -32,7 +39,9 @@ dotnet test EpicGames.sln -c Release
 | `ConnectionStrings__DefaultConnection` | Hostdakı PostgreSQL bağlantısı |
 | `Jwt__Key` | Təsadüfi Base64 açar |
 | `Email__Host`, `Email__Port`, `Email__Username`, `Email__Password`, `Email__From` | SMTP məlumatları |
-| `Storage__DataPath` | Yazıla bilən qalıcı volume. Buradan uploads və Data Protection açarları istifadə olunur. |
+| `Storage__DataPath` | Data Protection açarları üçün yazıla bilən qalıcı volume |
+| `CLOUDINARY_URL` | Cloudinary hesabının server tərəfdə saxlanan yükləmə konfiqurasiyası. Lokalda `Cloudinary:Url` User Secrets açarı da oxunur. |
+| `Storage__LegacyMediaPath` | Köhnə `/uploads/` keçidləri üçün layihədən kənarda yerləşən müvəqqəti, yalnız oxunan qovluq |
 | `ASPNETCORE_ENVIRONMENT` | Adi host üçün `Production`, test kartı sifarişləri üçün `Demo` |
 | `Cors__AllowedOrigins__0` | API-ni birbaşa çağıran ayrıca frontend varsa onun tam origin-i |
 | `Maintenance__EnableCli` | Yalnız idarə olunan bir dəfəlik seed və admin CLI prosesində `true` |

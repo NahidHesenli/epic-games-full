@@ -169,6 +169,11 @@ public class GameService : IGameService
         );
     }
 
+    if (query.DiscountedOnly)
+    {
+        pricedGames = pricedGames.Where(x => x.DiscountPercent > 0 && x.DiscountPercent < 100);
+    }
+
     // PRICE FILTER
 
     if (query.MinPrice.HasValue)
@@ -183,6 +188,11 @@ public class GameService : IGameService
         pricedGames = pricedGames.Where(x =>
             x.Price <= query.MaxPrice.Value
         );
+    }
+
+    if (query.MaxPrice == 0)
+    {
+        pricedGames = pricedGames.Where(x => x.ReleaseStatus == GameReleaseStatus.Released);
     }
 
     var totalCount = await pricedGames.CountAsync(
