@@ -155,7 +155,8 @@ export const backendApi = createApi({
         headers: { "Idempotency-Key": idempotencyKey },
         body: { ...body, currency: "USD" }
       }),
-      invalidatesTags: [{ type: "Cart", id: "CURRENT" }, "Orders", "Library"]
+      invalidatesTags: (result) =>
+        result?.succeeded ? [{ type: "Cart", id: "CURRENT" }, "Orders", "Library", "Wishlist"] : [{ type: "Cart", id: "CURRENT" }, "Orders", "Library"]
     }),
     getOrders: builder.query<PagedResult<OrderSummary>, { page?: number; pageSize?: number }>({
       query: (params) => ({ url: "orders", params }),

@@ -111,7 +111,7 @@ function StoreSearch() {
   };
 
   return (
-    <div ref={containerRef} className="relative w-[120px] shrink-0 sm:w-[180px] xl:w-[240px]">
+    <div ref={containerRef} className="relative min-w-0 flex-1 sm:max-w-[240px] md:w-[180px] md:flex-none xl:w-[240px]">
       <form
         onSubmit={(event) => {
           event.preventDefault();

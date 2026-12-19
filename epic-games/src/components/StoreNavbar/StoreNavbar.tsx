@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import { NavLink } from "react-router-dom";
 import { ChevronDown, Heart, ShoppingCart } from "lucide-react";
 import StoreSearch from "../StoreSearch/StoreSearch";
@@ -17,6 +17,8 @@ function StoreNavbar() {
   const [mobileMenu, setMobileMenu] = useState(false);
 
   const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuId = useId();
 
   const authenticated = useAppSelector((state) => state.auth.isAuthenticated);
   const { data: wishlist } = useWishlistCountQuery(undefined, { skip: !authenticated });
@@ -25,7 +27,9 @@ function StoreNavbar() {
   const cartCount = cart?.itemCount ?? 0;
 
   useEffect(() => {
-    const handleClick = (event: MouseEvent) => {
+    if (!mobileMenu) return;
+
+    const handleClick = (event: PointerEvent) => {
       if (!mobileMenuRef.current?.contains(event.target as Node)) {
         setMobileMenu(false);
       }
@@ -34,22 +38,23 @@ function StoreNavbar() {
     const handleKey = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenu(false);
+        if (mobileMenuRef.current?.contains(document.activeElement)) mobileMenuButtonRef.current?.focus();
       }
     };
 
-    document.addEventListener("mousedown", handleClick);
+    document.addEventListener("pointerdown", handleClick);
     document.addEventListener("keydown", handleKey);
 
     return () => {
-      document.removeEventListener("mousedown", handleClick);
+      document.removeEventListener("pointerdown", handleClick);
 
       document.removeEventListener("keydown", handleKey);
     };
-  }, []);
+  }, [mobileMenu]);
 
   return (
     <nav className="sticky top-0 z-40 w-full bg-epic-bg">
-      <div className="mx-auto flex h-[76px] sm:h-[100px] w-[90%] max-w-[1600px] items-center gap-3 sm:gap-8 xl:w-[75%]">
+      <div className="relative mx-auto flex h-[76px] sm:h-[100px] w-[90%] max-w-[1600px] items-center gap-3 sm:gap-8 xl:w-[75%]">
         <StoreSearch />
         <div className="hidden items-center gap-6 md:flex">
           {navigation.map((item) => (
@@ -65,13 +70,13 @@ function StoreNavbar() {
             </NavLink>
           ))}
         </div>
-        <div ref={mobileMenuRef} className="relative md:hidden">
-          <button type="button" aria-expanded={mobileMenu} onClick={() => setMobileMenu((previous) => !previous)} className="flex items-center gap-1 text-sm">
+        <div ref={mobileMenuRef} className="shrink-0 md:hidden">
+          <button ref={mobileMenuButtonRef} type="button" aria-expanded={mobileMenu} aria-controls={mobileMenu ? mobileMenuId : undefined} onClick={() => setMobileMenu((previous) => !previous)} className="flex min-h-11 items-center gap-1 text-sm">
             {t("Menu")}
             <ChevronDown size={16} className={`transition-transform ${mobileMenu ? "rotate-180" : ""}`} />
           </button>
           {mobileMenu && (
-            <div className="absolute right-0 top-full mt-4 w-40 rounded-xl animate-menu-in">
+            <div id={mobileMenuId} className="absolute inset-x-0 top-full z-50 max-h-[50dvh] overflow-y-auto rounded-xl border border-white/10 bg-[#202024] p-2 shadow-2xl animate-menu-in">
               {navigation.map((item) => (
                 <NavLink
                   key={item.path}
@@ -79,9 +84,7 @@ function StoreNavbar() {
                   end={item.path === "/"}
                   onClick={() => setMobileMenu(false)}
                   className={({ isActive }) =>
-                    `block rounded-lg
-                                        px-4 py-3 text-sm
-                                        hover:bg-white/10 ${isActive ? "text-white" : "text-white/60"}`
+                    `block rounded-lg px-4 py-3 text-sm hover:bg-white/10 ${isActive ? "bg-white/5 text-white" : "text-white/70"}`
                   }>
                   {t(item.label)}
                 </NavLink>

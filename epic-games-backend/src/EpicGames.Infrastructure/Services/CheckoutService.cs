@@ -184,6 +184,19 @@ public class CheckoutService : ICheckoutService
                 .Where(x => x.CartId == cartId.Value)
                 .ExecuteDeleteAsync(cancellationToken);
 
+            var purchasedGameIds = order.Items
+                .Where(x => x.ProductType is CartItemType.BaseGame or CartItemType.Edition)
+                .Select(x => x.GameId)
+                .Distinct()
+                .ToArray();
+
+            if (purchasedGameIds.Length > 0)
+            {
+                await _context.WishlistItems
+                    .Where(x => x.UserId == userId && purchasedGameIds.Contains(x.GameId))
+                    .ExecuteDeleteAsync(cancellationToken);
+            }
+
             await _context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 

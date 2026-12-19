@@ -2,19 +2,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Globe } from "lucide-react";
 import { useLanguage, type Language } from "../../i18n/language";
 
-const languages: { label: string; code?: Language }[] = [
+const languages: { label: string; code: Language }[] = [
   { label: "English", code: "en" },
-  { label: "Deutsch" },
   { label: "Español", code: "es" },
-  { label: "Français" },
-  { label: "Italiano" },
-  { label: "Polski" },
-  { label: "Português" },
-  { label: "Русский" },
-  { label: "Türkçe", code: "tr" },
-  { label: "日本語" },
-  { label: "한국어" },
-  { label: "简体中文" }
+  { label: "Türkçe", code: "tr" }
 ];
 
 export default function LanguageMenu() {
@@ -54,12 +45,12 @@ export default function LanguageMenu() {
         <div id={listId} className="absolute right-0 top-full z-10 mt-4 max-h-[calc(100dvh-6rem)] w-48 overflow-y-auto rounded-xl border border-white/10 bg-[#202024] p-2 shadow-2xl animate-menu-in">
           {languages.map(({ code, label }) => (
             <button
-              key={label}
+              key={code}
               type="button"
               lang={code}
-              aria-pressed={code ? language === code : undefined}
+              aria-pressed={language === code}
               onClick={() => {
-                if (code) setLanguage(code);
+                setLanguage(code);
                 setOpen(false);
                 triggerRef.current?.focus();
               }}

@@ -70,10 +70,12 @@ function GamePurchasePanel({ game, details }: { game: FeaturedGame; details?: Ga
           {inCart ? t("VIEW IN CART") : t("ADD TO CART")}
         </button>
       )}
-      <button aria-pressed={inWishlist} disabled={wishlistBusy} onClick={toggleWishlist} className={secondary}>
-        {inWishlist ? <Check size={18} /> : <PlusCircle size={18} />}
-        {inWishlist ? t("IN WISHLIST") : t("ADD TO WISHLIST")}
-      </button>
+      {!isOwned && (
+        <button aria-pressed={inWishlist} disabled={wishlistBusy} onClick={toggleWishlist} className={secondary}>
+          {inWishlist ? <Check size={18} /> : <PlusCircle size={18} />}
+          {inWishlist ? t("IN WISHLIST") : t("ADD TO WISHLIST")}
+        </button>
+      )}
       {error && (
         <p role="alert" className="text-sm text-red-400">
           {error}

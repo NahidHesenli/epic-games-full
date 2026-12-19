@@ -25,13 +25,7 @@ public class WishlistService : IWishlistService
     {
         var now = DateTimeOffset.UtcNow;
 
-        var wishlist = _context.WishlistItems
-            .AsNoTracking()
-            .Where(x =>
-                x.UserId == userId &&
-                x.Game.IsPublished &&
-                !x.Game.IsArchived
-            );
+        var wishlist = VisibleItems(userId);
 
         var totalCount = await wishlist.CountAsync(cancellationToken);
         var offset = ((long)query.Page - 1) * query.PageSize;
@@ -145,6 +139,11 @@ public class WishlistService : IWishlistService
             return Fail(404, "Game not found.");
         }
 
+        if (await OwnedGameIds(userId).ContainsAsync(gameId, cancellationToken))
+        {
+            return Fail(409, "Game is already in the library.");
+        }
+
         var alreadyExists = await _context.WishlistItems
             .AsNoTracking()
             .AnyAsync(x =>
@@ -210,29 +209,36 @@ public class WishlistService : IWishlistService
         int gameId,
         CancellationToken cancellationToken = default)
     {
-        return _context.WishlistItems
-            .AsNoTracking()
-            .AnyAsync(x =>
-                x.UserId == userId &&
-                x.GameId == gameId &&
-                x.Game.IsPublished &&
-                !x.Game.IsArchived,
-                cancellationToken
-            );
+        return VisibleItems(userId)
+            .AnyAsync(x => x.GameId == gameId, cancellationToken);
     }
 
     public Task<int> CountAsync(
         Guid userId,
         CancellationToken cancellationToken = default)
     {
+        return VisibleItems(userId).CountAsync(cancellationToken);
+    }
+
+    private IQueryable<WishlistItem> VisibleItems(Guid userId)
+    {
+        var ownedGameIds = OwnedGameIds(userId);
         return _context.WishlistItems
             .AsNoTracking()
-            .CountAsync(x =>
+            .Where(x =>
                 x.UserId == userId &&
                 x.Game.IsPublished &&
-                !x.Game.IsArchived,
-                cancellationToken
+                !x.Game.IsArchived &&
+                !ownedGameIds.Contains(x.GameId)
             );
+    }
+
+    private IQueryable<int> OwnedGameIds(Guid userId)
+    {
+        return _context.UserEntitlements
+            .Where(x => x.UserId == userId &&
+                (x.Type == EntitlementType.BaseGame || x.Type == EntitlementType.Edition))
+            .Select(x => x.GameId);
     }
 
     private static WishlistMutationResult Fail(
