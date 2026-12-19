@@ -309,7 +309,9 @@ if (seedEpicGames || builder.Configuration.GetValue<bool>("seed-store-catalog"))
 
     await using var scope = app.Services.CreateAsyncScope();
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    var catalogFile = seedEpicGames ? "epic-games-collection.json" : "store-catalog.json";
+    var catalogFile = seedEpicGames ? "epic-games-collection.json" : builder.Configuration["catalog-file"] ?? "store-catalog.json";
+    if (catalogFile != Path.GetFileName(catalogFile) || !catalogFile.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+        throw new InvalidOperationException("Catalog file must name a JSON file in SeedData.");
     await StoreCatalogSeeder.SeedAsync(context, Path.Combine(app.Environment.ContentRootPath, "SeedData", catalogFile));
     return;
 }

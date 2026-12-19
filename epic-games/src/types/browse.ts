@@ -1,4 +1,5 @@
-export type SortOption = "newest" | "relevance" | "price-asc" | "price-desc" | "name-asc" | "name-desc" | "discount" | "top-sellers" | "most-played" | "top-upcoming";
+export type SortOption = "release-date" | "newest" | "relevance" | "price-asc" | "price-desc" | "name-asc" | "name-desc";
+export type ReleaseFilter = "released" | "upcoming" | "prepurchase";
 
 export interface BrowseFilterState {
   search: string;
@@ -6,6 +7,7 @@ export interface BrowseFilterState {
   genres: string[];
   features: string[];
   platforms: string[];
+  availability: ReleaseFilter[];
   sort: SortOption;
 }
 
@@ -13,7 +15,8 @@ export const sortOptions: {
   value: SortOption;
   label: string;
 }[] = [
-  { value: "newest", label: "Newest" },
+  { value: "release-date", label: "New Releases" },
+  { value: "newest", label: "Recently Added" },
   { value: "price-asc", label: "Price: Low to High" },
   { value: "price-desc", label: "Price: High to Low" },
   { value: "name-asc", label: "Alphabetical A-Z" },

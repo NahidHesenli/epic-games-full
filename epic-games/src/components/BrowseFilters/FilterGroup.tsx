@@ -20,13 +20,13 @@ function FilterGroup({ title, options, selected, onChange, defaultOpen = false }
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <div className="border-t border-white/10 py-5">
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center justify-between text-sm font-medium">
+    <div className="border-t border-white/10">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-12 w-full items-center justify-between px-1 text-sm font-semibold">
         <span>{title}</span>
         <ChevronDown size={18} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="mt-4 flex flex-col gap-1 animate-menu-in">
+        <div className="mb-3 flex flex-col gap-1 animate-menu-in">
           {options.map((option) => {
             const active = selected.includes(option.value);
 

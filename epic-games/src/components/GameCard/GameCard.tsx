@@ -10,6 +10,7 @@ import { useLanguage } from "../../i18n/language";
 function GameCard({ game }: { game: FeaturedGame }) {
   const { t } = useLanguage();
   const [imageError, setImageError] = useState(false);
+  const [wideCover, setWideCover] = useState(false);
   const { wished, toggle, isLoading } = useWishlistAction(game.id, `/game/${game.slug}`);
   const wishlistLabel = t(wished ? "Remove from wishlist" : "Add to wishlist");
 
@@ -22,7 +23,12 @@ function GameCard({ game }: { game: FeaturedGame }) {
               <ImageOff size={36} className="text-white/20" />
             </div>
           ) : (
-            <MediaImage src={game.cover} alt={game.title} loading="lazy" onError={() => setImageError(true)} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <>
+              {wideCover && <MediaImage src={game.cover} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-xl" />}
+              <MediaImage src={game.cover} alt={game.title} loading="lazy" onError={() => setImageError(true)}
+                onLoad={({ currentTarget }) => setWideCover(currentTarget.naturalWidth >= currentTarget.naturalHeight)}
+                className={`relative h-full w-full transition-transform duration-500 group-hover:scale-105 ${wideCover ? "object-contain" : "object-cover"}`} />
+            </>
           )}
           <div className="absolute inset-0 bg-white/0 transition-colors group-hover:bg-white/10" />
         </div>

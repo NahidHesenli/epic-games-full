@@ -1,17 +1,20 @@
 import { backendApi } from "../../services/backendApi";
 import type { FeaturedGame } from "../../types/game";
+import type { ReleaseFilter, SortOption } from "../../types/browse";
 import type { FreeGame } from "../../types/freeGame";
 import type { BackendGame, BackendGameDetails, CatalogFacet, Category, GameOffer, Homepage, HomepageGame, PagedResult, WishlistItem } from "../../types/backend";
 import { backendMediaUrl } from "../../utils/backendMedia";
 
 export interface GamesQuery {
   search?: string;
-  category?: string;
-  platform?: string;
-  feature?: string;
+  category?: string | string[];
+  platform?: string | string[];
+  feature?: string | string[];
+  price?: string[];
   minPrice?: number;
   maxPrice?: number;
-  sort?: "newest" | "price-asc" | "price-desc" | "name-asc" | "name-desc" | "relevance";
+  sort?: SortOption;
+  releaseStatus?: ReleaseFilter | ReleaseFilter[];
   page?: number;
   pageSize?: number;
   freePromotionOnly?: boolean;
@@ -62,7 +65,17 @@ export const gamesApi = backendApi.injectEndpoints({
       providesTags: ["Homepage"]
     }),
     getGames: builder.query<PagedResult<BackendGame>, GamesQuery>({
-      query: (params) => ({ url: "games", params }),
+      query: (params) => {
+        const query = new URLSearchParams();
+        for (const [key, value] of Object.entries(params)) {
+          if (Array.isArray(value)) {
+            for (const item of value) query.append(key, item);
+          } else if (value !== undefined) {
+            query.set(key, String(value));
+          }
+        }
+        return `games?${query}`;
+      },
       providesTags: ["Games"]
     }),
     getGameBySlug: builder.query<BackendGameDetails, string>({

@@ -41,6 +41,7 @@ function App() {
         <Route element={<StoreLayout />}>
           <Route index element={<Discover />} />
           <Route path="browse" element={<Browse />} />
+          <Route path="browse/genre/:genre" element={<Browse />} />
           <Route path="game/:slug" element={<GameDetails />} />
           <Route path="game/:slug/achievements" element={<GameAchievements />} />
           <Route path="news" element={<News />} />

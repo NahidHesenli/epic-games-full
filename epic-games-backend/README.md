@@ -15,6 +15,7 @@ dotnet run --project src/EpicGames.API --launch-profile http -- --seed-roles=tru
 dotnet run --project src/EpicGames.API --launch-profile http -- --seed-catalog=true --seed-demo-content=true
 dotnet run --project src/EpicGames.API --launch-profile http -- --seed-store-catalog=true
 dotnet run --project src/EpicGames.API --launch-profile http -- --seed-epic-games=true
+dotnet run --project src/EpicGames.API --launch-profile http -- --seed-store-catalog=true --catalog-file=browse-expansion.json
 dotnet run --project src/EpicGames.API --launch-profile http
 ```
 

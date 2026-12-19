@@ -1,57 +1,63 @@
-import { useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { ChevronDown, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ChevronDown, SearchX, SlidersHorizontal, X } from "lucide-react";
 import BrowseFilters from "../../components/BrowseFilters/BrowseFilters";
 import GameCard from "../../components/GameCard/GameCard";
 import Pagination from "../../components/Pagination/Pagination";
-import { toFeaturedGame, useGetGamesQuery } from "../../features/games/gamesApi";
-import type { BrowseFilterState, SortOption } from "../../types/browse";
+import PopularGenres from "../../components/ExploreCategories/PopularGenres";
+import { toFeaturedGame, useGetCategoriesQuery, useGetGamesQuery } from "../../features/games/gamesApi";
+import type { BrowseFilterState } from "../../types/browse";
 import { sortOptions } from "../../types/browse";
 import { useLanguage } from "../../i18n/language";
 
-const PAGE_SIZE = 12;
-type FilterKey = "price" | "genres" | "features" | "platforms";
-const paramKeys: Record<FilterKey, string> = { price: "price", genres: "genre", features: "feature", platforms: "platform" };
+const PAGE_SIZE = 30;
+const resultGrid = "grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 xl:grid-cols-4 xl:gap-x-4";
+type FilterKey = "price" | "genres" | "features" | "platforms" | "availability";
+const paramKeys: Record<FilterKey, string> = { price: "price", genres: "genre", features: "feature", platforms: "platform", availability: "availability" };
 
-function priceRange(value?: string) {
-  if (value === "free") return { minPrice: 0, maxPrice: 0 };
-  if (value === "under-10") return { maxPrice: 10 };
-  if (value === "under-20") return { maxPrice: 20 };
-  if (value === "under-30") return { maxPrice: 30 };
-  return {};
+function selectedValues(params: URLSearchParams, key: string) {
+  return [...new Set(params.getAll(key).filter(Boolean))];
 }
 
 function Browse() {
   const { t } = useLanguage();
+  const { genre: genreSlug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mobileFilters, setMobileFilters] = useState(false);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const categories = useGetCategoriesQuery(undefined, { skip: !genreSlug });
+  const genre = categories.currentData?.find((category) => category.slug === genreSlug);
+
+  useEffect(() => {
+    if (genreSlug) window.scrollTo(0, 0);
+  }, [genreSlug]);
+
   const requestedPage = Math.max(1, Number(searchParams.get("page")) || 1);
-  const sort = (sortOptions.some((item) => item.value === searchParams.get("sort")) ? searchParams.get("sort") : "newest") as SortOption;
-  const backendSort = (["newest", "price-asc", "price-desc", "name-asc", "name-desc"] as const).find((value) => value === sort) ?? "newest";
-  const price = searchParams.get("price") ?? undefined;
-  const queryArgs = {
-    search: searchParams.get("q") || undefined,
-    category: searchParams.get("genre") || undefined,
-    platform: searchParams.get("platform") || undefined,
-    feature: searchParams.get("feature") || undefined,
-    sort: backendSort,
-    page: requestedPage,
-    pageSize: PAGE_SIZE,
-    ...(price === "discounted" ? { discountedOnly: true } : priceRange(price))
-  };
-  const { currentData: data, isFetching, isError, refetch } = useGetGamesQuery(queryArgs);
-  const isLoading = isFetching && !data;
-  const visibleGames = (data?.items ?? []).map(toFeaturedGame);
+  const sort = sortOptions.find(({ value }) => value === searchParams.get("sort"))?.value ?? "release-date";
+  const availability = selectedValues(searchParams, "availability");
   const filters: BrowseFilterState = {
     search: searchParams.get("q") ?? "",
-    price: price ? [price] : [],
-    genres: searchParams.get("genre") ? [searchParams.get("genre")!] : [],
-    features: searchParams.get("feature") ? [searchParams.get("feature")!] : [],
-    platforms: searchParams.get("platform") ? [searchParams.get("platform")!] : [],
+    price: selectedValues(searchParams, "price"),
+    genres: genreSlug ? [] : selectedValues(searchParams, "genre"),
+    features: selectedValues(searchParams, "feature"),
+    platforms: selectedValues(searchParams, "platform"),
+    availability: (["released", "upcoming", "prepurchase"] as const).filter((value) => availability.includes(value)),
     sort
   };
-
+  const queryArgs = {
+    search: filters.search || undefined,
+    category: genre?.slug ?? filters.genres,
+    platform: filters.platforms,
+    feature: filters.features,
+    price: filters.price,
+    sort,
+    releaseStatus: filters.availability,
+    page: requestedPage,
+    pageSize: PAGE_SIZE
+  };
+  const { currentData: data, isFetching, isError, refetch } = useGetGamesQuery(queryArgs, { skip: !!genreSlug && !genre });
+  const isLoading = isFetching && !data;
+  const visibleGames = (data?.items ?? []).map(toFeaturedGame);
   const updateParam = (key: string, value: string, replace = false) => {
     const next = new URLSearchParams(searchParams);
     if (value) next.set(key, value);
@@ -61,7 +67,11 @@ function Browse() {
   };
   const toggleFilter = (key: FilterKey, value: string) => {
     const param = paramKeys[key];
-    updateParam(param, searchParams.get(param) === value ? "" : value);
+    const next = new URLSearchParams(searchParams);
+    if (next.getAll(param).includes(value)) next.delete(param, value);
+    else next.append(param, value);
+    next.delete("page");
+    setSearchParams(next);
   };
   const resetFilters = () => setSearchParams({});
   const changePage = (page: number) => {
@@ -71,10 +81,42 @@ function Browse() {
     resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const activeFilters = (Object.keys(paramKeys) as FilterKey[]).flatMap((key) => filters[key].map((value) => ({ key, value })));
-  const filterPanel = <BrowseFilters filters={filters} onToggle={toggleFilter} onSearch={(value) => updateParam("q", value, true)} onReset={resetFilters} />;
+  const filterPanel = <BrowseFilters filters={filters} hideGenres={!!genre} onToggle={toggleFilter} onSearch={(value) => updateParam("q", value, true)} onReset={resetFilters} />;
+
+  if (genreSlug && !genre) {
+    if (categories.isFetching) {
+      return <p role="status" className="py-16 text-center text-white/70">{t("Loading...")}</p>;
+    }
+
+    return (
+      <div className="rounded-xl bg-white/5 p-10 text-center">
+        {categories.isError ? (
+          <button onClick={() => categories.refetch()} className="text-epic-blue hover:underline">
+            {t("Unable to load categories. Try Again")}
+          </button>
+        ) : (
+          <>
+            <h1 className="mb-4 text-xl font-semibold">{t("Genre not found")}</h1>
+            <Link to="/browse" className="text-epic-blue hover:underline">{t("Browse Games")}</Link>
+          </>
+        )}
+      </div>
+    );
+  }
+
+  const genreName = genre ? t(genre.name) : undefined;
 
   return (
     <div className="pb-16">
+      {genreName ? (
+        <header className="mb-8 pt-2 lg:mb-10 lg:pt-6">
+          <Link to="/browse" className="mb-4 inline-flex items-center gap-2 text-sm text-white/70 hover:text-white">
+            <ArrowLeft size={16} aria-hidden="true" />{t("Browse Games")}
+          </Link>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{t("{genre} Games", { genre: genreName })}</h1>
+          <p className="mt-3 max-w-2xl text-base text-white/70 sm:text-lg">{t("Explore {genre} games, including new releases and upcoming titles.", { genre: genreName })}</p>
+        </header>
+      ) : <PopularGenres />}
       <button type="button" aria-expanded={mobileFilters} onClick={() => setMobileFilters((value) => !value)} className="mb-6 flex items-center gap-2 rounded-lg bg-white/10 px-4 py-3 text-sm lg:hidden">
         <SlidersHorizontal size={18} />{" " + t("Filters") + " "}{activeFilters.length > 0 && `(${activeFilters.length})`}
       </button>
@@ -86,11 +128,11 @@ function Browse() {
           </button>
         </div>
       )}
-      <div className="flex items-start gap-8">
+      <div className="flex items-start gap-4 xl:gap-5">
         <div ref={resultsRef} className="min-w-0 flex-1 scroll-mt-28">
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="text-sm text-white/50">{t("Sort by:")}</span>
+          <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="text-sm text-white/55">{t("Show")}</span>
               <div className="relative">
                 <select aria-label={t("Sort games")} value={sort} onChange={(event) => updateParam("sort", event.target.value)} className="cursor-pointer appearance-none bg-transparent py-2 pr-8 text-sm font-medium outline-none">
                   {sortOptions.map((option) => (
@@ -102,30 +144,30 @@ function Browse() {
                 <ChevronDown size={16} className="pointer-events-none absolute right-1 top-1/2 -translate-y-1/2" />
               </div>
             </div>
-            {!isLoading && !isError && <span className="text-xs text-white/45">{data?.totalCount ?? 0}{" " + t("Results")}</span>}
+            {(activeFilters.length > 0 || filters.search) && (
+              <div className="flex flex-wrap items-center gap-2">
+                {filters.search && (
+                  <button onClick={() => updateParam("q", "")} className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs">
+                    &quot;{filters.search}&quot;
+                    <X size={14} />
+                  </button>
+                )}
+                {activeFilters.map((filter) => (
+                  <button key={`${filter.key}-${filter.value}`} onClick={() => toggleFilter(filter.key, filter.value)} className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs capitalize">
+                    {filter.key === "availability" ? t(filter.value === "released" ? "Available Now" : filter.value === "upcoming" ? "Coming Soon" : "Pre-Purchase") : filter.value.replaceAll("-", " ")}
+                    <X size={14} />
+                  </button>
+                ))}
+                <button onClick={resetFilters} className="px-2 text-xs text-white/50">
+                  {t("Clear All")}
+                </button>
+              </div>
+            )}
+            {!isLoading && !isError && <span className="ml-auto text-xs text-white/45">{data?.totalCount ?? 0}{" " + t("Results")}</span>}
           </div>
-          {(activeFilters.length > 0 || filters.search) && (
-            <div className="mb-7 flex flex-wrap items-center gap-2">
-              {filters.search && (
-                <button onClick={() => updateParam("q", "")} className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs">
-                  &quot;{filters.search}&quot;
-                  <X size={14} />
-                </button>
-              )}
-              {activeFilters.map((filter) => (
-                <button key={`${filter.key}-${filter.value}`} onClick={() => toggleFilter(filter.key, filter.value)} className="flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-xs capitalize">
-                  {filter.value.replaceAll("-", " ")}
-                  <X size={14} />
-                </button>
-              ))}
-              <button onClick={resetFilters} className="px-2 text-xs text-white/50">
-                {t("Clear All")}
-              </button>
-            </div>
-          )}
           {isLoading ? (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 2xl:grid-cols-4">
-              {Array.from({ length: PAGE_SIZE }).map((_, index) => (
+            <div className={resultGrid}>
+              {Array.from({ length: 10 }).map((_, index) => (
                 <div key={index} className="animate-pulse">
                   <div className="aspect-[3/4] rounded-xl bg-white/5" />
                   <div className="mt-4 h-4 rounded bg-white/10" />
@@ -149,7 +191,7 @@ function Browse() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 2xl:grid-cols-4">
+              <div className={resultGrid}>
                 {visibleGames.map((game) => (
                   <GameCard key={game.id} game={game} />
                 ))}
@@ -158,7 +200,7 @@ function Browse() {
             </>
           )}
         </div>
-        <div className="hidden w-[240px] shrink-0 lg:block xl:w-[260px]">{filterPanel}</div>
+        <div className="hidden w-52 shrink-0 rounded-2xl border border-white/10 bg-white/[0.025] px-4 py-4 lg:block xl:w-60">{filterPanel}</div>
       </div>
     </div>
   );

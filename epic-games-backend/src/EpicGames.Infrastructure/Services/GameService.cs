@@ -49,46 +49,22 @@ public class GameService : IGameService
         );
     }
 
-    // CATEGORY
+    var categories = NormalizeFilters(query.Category);
+    var platforms = NormalizeFilters(query.Platform);
+    var features = NormalizeFilters(query.Feature);
+    var releaseStatuses = query.ReleaseStatus;
 
-    if (!string.IsNullOrWhiteSpace(query.Category))
-    {
-        var category = query.Category
-            .Trim()
-            .ToLowerInvariant();
+    if (categories.Length > 0)
+        games = games.Where(game => game.GameCategories.Any(item => categories.Contains(item.Category.Slug)));
 
-        games = games.Where(x =>
-            x.GameCategories.Any(gc =>
-                gc.Category.Slug == category
-            )
-        );
-    }
+    if (platforms.Length > 0)
+        games = games.Where(game => game.Platforms.Any(item => platforms.Contains(item.Slug)));
 
-    // PLATFORM
+    if (features.Length > 0)
+        games = games.Where(game => game.Features.Any(item => features.Contains(item.Slug)));
 
-    if (!string.IsNullOrWhiteSpace(query.Platform))
-    {
-        var platform = query.Platform
-            .Trim()
-            .ToLowerInvariant();
-
-        games = games.Where(x =>
-            x.Platforms.Any(p => p.Slug == platform)
-        );
-    }
-
-    // FEATURE
-
-    if (!string.IsNullOrWhiteSpace(query.Feature))
-    {
-        var feature = query.Feature
-            .Trim()
-            .ToLowerInvariant();
-
-        games = games.Where(x =>
-            x.Features.Any(f => f.Slug == feature)
-        );
-    }
+    if (releaseStatuses.Length > 0)
+        games = games.Where(game => releaseStatuses.Contains(game.ReleaseStatus));
 
     // ACTIVE PROMOTION
 
@@ -97,6 +73,7 @@ public class GameService : IGameService
         x.Id,
         x.Title,
         x.CreatedAt,
+        x.ReleaseDate,
         x.BasePrice,
         x.ReleaseStatus,
 
@@ -141,6 +118,7 @@ public class GameService : IGameService
         x.Id,
         x.Title,
         x.CreatedAt,
+        x.ReleaseDate,
         x.BasePrice,
         x.ReleaseStatus,
         x.DiscountPercent,
@@ -153,6 +131,7 @@ public class GameService : IGameService
         x.Id,
         x.Title,
         x.CreatedAt,
+        x.ReleaseDate,
         x.BasePrice,
         x.ReleaseStatus,
         x.DiscountPercent,
@@ -179,6 +158,25 @@ public class GameService : IGameService
     if (query.DiscountedOnly)
     {
         pricedGames = pricedGames.Where(x => x.DiscountPercent > 0 && x.DiscountPercent < 100);
+    }
+
+    var priceFilters = NormalizeFilters(query.Price);
+    var includeFree = priceFilters.Contains("free");
+    var includeDiscounted = priceFilters.Contains("discounted");
+    var priceLimit = priceFilters.Select(option => option switch
+    {
+        "under-10" => 10m,
+        "under-20" => 20m,
+        "under-30" => 30m,
+        _ => 0m
+    }).DefaultIfEmpty().Max();
+
+    if (includeFree || includeDiscounted || priceLimit > 0)
+    {
+        pricedGames = pricedGames.Where(game =>
+            (includeFree && game.Price == 0 && game.ReleaseStatus == GameReleaseStatus.Released) ||
+            (includeDiscounted && game.DiscountPercent > 0 && game.DiscountPercent < 100) ||
+            (priceLimit > 0 && game.Price <= priceLimit));
     }
 
     // PRICE FILTER
@@ -210,6 +208,12 @@ public class GameService : IGameService
 
     pricedGames = query.Sort switch
     {
+        "release-date" => pricedGames
+            .OrderByDescending(x => x.ReleaseStatus == GameReleaseStatus.Released)
+            .ThenByDescending(x => x.ReleaseDate.HasValue)
+            .ThenByDescending(x => x.ReleaseDate)
+            .ThenByDescending(x => x.Id),
+
         "relevance" when search.Length > 0 => pricedGames
             .OrderByDescending(x => x.Title.ToLower() == search)
             .ThenByDescending(x => x.Title.ToLower().StartsWith(search))
@@ -357,6 +361,12 @@ public class GameService : IGameService
             ))
             .ToListAsync(cancellationToken);
     }
+
+    private static string[] NormalizeFilters(string[] values) => values
+        .Where(value => !string.IsNullOrWhiteSpace(value))
+        .Select(value => value.Trim().ToLowerInvariant())
+        .Distinct(StringComparer.Ordinal)
+        .ToArray();
 
     private IQueryable<Game> GetDetailsQuery(bool includeReference = false)
 {

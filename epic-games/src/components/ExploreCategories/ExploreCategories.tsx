@@ -22,7 +22,7 @@ function CategoryCard({ category }: { category: GameCategory }) {
   const Icon = categoryIcons[category.slug] ?? Gamepad2;
 
   return (
-    <Link to={`/browse?genre=${category.slug}`} className="group flex min-w-0 flex-col items-center gap-4 overflow-hidden hover:bg-[#303034]">
+    <Link to={`/browse/genre/${encodeURIComponent(category.slug)}`} className="group flex min-w-0 flex-col items-center gap-4 overflow-hidden hover:bg-[#303034]">
       <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg">
         {imageError ? (
           <Icon size={48} strokeWidth={1.3} className="text-white/50 transition-all duration-300 group-hover:text-epic-blue" />
