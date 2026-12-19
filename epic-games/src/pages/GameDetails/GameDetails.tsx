@@ -102,7 +102,7 @@ function GameDetails() {
               <h2 className="mb-6 text-2xl font-semibold">{t("Editions & Add-Ons")}</h2>
               <div className="grid gap-5 sm:grid-cols-2">
                 {[...editions, ...dlcs].map((offer) => (
-                  <GameOfferCard key={offer.id} offer={offer} gamePath={`/game/${game.slug}`} />
+                  <GameOfferCard key={offer.id} offer={offer} gamePath={`/game/${game.slug}`} giftable={game.releaseStatus === "released"} />
                 ))}
               </div>
             </section>

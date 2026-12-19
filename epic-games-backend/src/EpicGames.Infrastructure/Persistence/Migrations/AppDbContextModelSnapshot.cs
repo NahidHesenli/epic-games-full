@@ -467,6 +467,70 @@ namespace EpicGames.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EpicGames.Domain.Entities.Gift", b =>
+                {
+                    b.Property<Guid>("OrderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Decision")
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)");
+
+                    b.Property<DateTimeOffset>("DeliverAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("GameSlug")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Image")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int[]>("IncludedDlcIds")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(240)
+                        .HasColumnType("character varying(240)");
+
+                    b.Property<Guid>("RecipientId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("RecipientName")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)");
+
+                    b.Property<DateTimeOffset?>("ResolvedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("SenderId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("SenderName")
+                        .IsRequired()
+                        .HasMaxLength(24)
+                        .HasColumnType("character varying(24)");
+
+                    b.HasKey("OrderId");
+
+                    b.HasIndex("ExpiresAt")
+                        .HasFilter("\"Decision\" IS NULL");
+
+                    b.HasIndex("RecipientId", "DeliverAt");
+
+                    b.HasIndex("SenderId", "DeliverAt");
+
+                    b.ToTable("Gifts", (string)null);
+                });
+
             modelBuilder.Entity("EpicGames.Domain.Entities.HeroSlide", b =>
                 {
                     b.Property<int>("Id")
@@ -1448,6 +1512,29 @@ namespace EpicGames.Infrastructure.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Game");
+                });
+
+            modelBuilder.Entity("EpicGames.Domain.Entities.Gift", b =>
+                {
+                    b.HasOne("EpicGames.Domain.Entities.Order", "Order")
+                        .WithOne()
+                        .HasForeignKey("EpicGames.Domain.Entities.Gift", "OrderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EpicGames.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("RecipientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EpicGames.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("SenderId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Order");
                 });
 
             modelBuilder.Entity("EpicGames.Domain.Entities.HeroSlide", b =>

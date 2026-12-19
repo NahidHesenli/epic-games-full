@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { getAccessToken, getSessionVersion, refreshBackendSession } from "./backendSession";
 import type { ActiveSession, User } from "../types/auth";
-import type { BackendOrder, Cart, CheckoutResult, LibraryGame, OrderSummary, PagedResult, WishlistItem } from "../types/backend";
+import type { BackendOrder, Cart, CheckoutResult, GiftProduct, GiftQuote, GiftResult, LibraryGame, OrderSummary, PagedResult, SendGiftRequest, StoreGift, WishlistItem } from "../types/backend";
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_URL || "/api",
@@ -54,7 +54,7 @@ export const backendApi = createApi({
 
   baseQuery: baseQueryWithReauth,
 
-  tagTypes: ["Games", "Categories", "Platforms", "Features", "Offers", "Promotions", "Homepage", "Cart", "Wishlist", "User", "Sessions", "Orders", "Library", "News", "Admin"],
+  tagTypes: ["Games", "Categories", "Platforms", "Features", "Offers", "Promotions", "Homepage", "Cart", "Wishlist", "User", "Sessions", "Orders", "Library", "News", "Admin", "Gifts"],
 
   endpoints: (builder) => ({
     getConnectionTest: builder.query<unknown, void>({
@@ -158,6 +158,26 @@ export const backendApi = createApi({
       invalidatesTags: (result) =>
         result?.succeeded ? [{ type: "Cart", id: "CURRENT" }, "Orders", "Library", "Wishlist"] : [{ type: "Cart", id: "CURRENT" }, "Orders", "Library"]
     }),
+    getGifts: builder.query<PagedResult<StoreGift>, { sent: boolean; page: number; pageSize: number }>({
+      query: (params) => ({ url: "gifts", params }),
+      providesTags: ["Gifts"]
+    }),
+    getGiftCount: builder.query<{ count: number }, void>({
+      query: () => "gifts/pending-count",
+      providesTags: ["Gifts"]
+    }),
+    getGiftQuote: builder.query<GiftQuote, GiftProduct>({
+      query: (params) => ({ url: "gifts/quote", params }),
+      providesTags: ["Games", "Offers", "Promotions"]
+    }),
+    sendGift: builder.mutation<GiftResult, SendGiftRequest>({
+      query: ({ requestId, ...body }) => ({ url: "gifts", method: "POST", body, headers: { "Idempotency-Key": requestId } }),
+      invalidatesTags: (result) => result ? ["Gifts", "Orders"] : []
+    }),
+    respondToGift: builder.mutation<GiftResult, { id: string; accept: boolean }>({
+      query: ({ id, accept }) => ({ url: `gifts/${id}/${accept ? "accept" : "decline"}`, method: "POST" }),
+      invalidatesTags: (result) => result?.gift?.status === "accepted" ? ["Gifts", "Library", "Wishlist", "Cart"] : ["Gifts"]
+    }),
     getOrders: builder.query<PagedResult<OrderSummary>, { page?: number; pageSize?: number }>({
       query: (params) => ({ url: "orders", params }),
       providesTags: ["Orders"]
@@ -201,6 +221,11 @@ export const {
   useRemoveCartItemMutation,
   useClearCartMutation,
   useCheckoutMutation,
+  useGetGiftsQuery,
+  useGetGiftCountQuery,
+  useGetGiftQuoteQuery,
+  useSendGiftMutation,
+  useRespondToGiftMutation,
   useGetOrdersQuery,
   useGetOrderQuery,
   useGetLibraryQuery,

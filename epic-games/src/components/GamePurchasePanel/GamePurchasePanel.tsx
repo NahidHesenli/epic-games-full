@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Check, Monitor, PlusCircle } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { Check, Gift, Monitor, PlusCircle } from "lucide-react";
 import MediaImage from "../MediaImage/MediaImage";
 import type { FeaturedGame } from "../../types/game";
 import type { GameDetailsInfo } from "../../types/gameDetails";
@@ -75,6 +75,11 @@ function GamePurchasePanel({ game, details }: { game: FeaturedGame; details?: Ga
           {inWishlist ? <Check size={18} /> : <PlusCircle size={18} />}
           {inWishlist ? t("IN WISHLIST") : t("ADD TO WISHLIST")}
         </button>
+      )}
+      {game.releaseStatus === "released" && game.price > 0 && (
+        <Link to={`/gifts/send?gameId=${game.id}`} className={secondary}>
+          <Gift size={18} /> {t("Buy as a gift")}
+        </Link>
       )}
       {error && (
         <p role="alert" className="text-sm text-red-400">

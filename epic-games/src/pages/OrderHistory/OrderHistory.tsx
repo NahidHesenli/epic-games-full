@@ -31,7 +31,7 @@ function OrderHistory() {
         <>
           <div className="flex flex-col gap-4">
             {orders.map((order) => (
-              <Link key={order.id} to={`/order-success/${order.id}`} className="flex flex-wrap items-center justify-between gap-5 rounded-xl bg-[#202024] p-6 hover:bg-[#29292d]">
+              <Link key={order.id} to={order.isGift ? "/gifts?view=sent" : `/order-success/${order.id}`} className="flex flex-wrap items-center justify-between gap-5 rounded-xl bg-[#202024] p-6 hover:bg-[#29292d]">
                 <div>
                   <p className="font-semibold">{order.orderNumber}</p>
                   <p className="mt-2 text-xs text-white/45">
@@ -40,7 +40,7 @@ function OrderHistory() {
                 </div>
                 <div className="text-right">
                   <p>{formatPrice(order.total)}</p>
-                  <p className="mt-2 text-xs uppercase text-white/45">{order.status}</p>
+                  <p className="mt-2 text-xs uppercase text-white/45">{t(order.status === "gift-pending" ? "Gift pending" : order.status === "refunded" ? "Refunded" : order.status)}</p>
                 </div>
               </Link>
             ))}

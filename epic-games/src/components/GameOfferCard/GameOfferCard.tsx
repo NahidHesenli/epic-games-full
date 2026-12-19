@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import MediaImage from "../MediaImage/MediaImage";
 import type { GameOffer } from "../../types/backend";
 import { useAppSelector } from "../../app/hooks";
@@ -7,7 +7,7 @@ import { backendMediaUrl } from "../../utils/backendMedia";
 import { formatPrice } from "../../utils/formatPrice";
 import { useLanguage } from "../../i18n/language";
 
-function GameOfferCard({ offer, gamePath }: { offer: GameOffer; gamePath: string }) {
+function GameOfferCard({ offer, gamePath, giftable }: { offer: GameOffer; gamePath: string; giftable: boolean }) {
   const { t } = useLanguage();
   const navigate = useNavigate();
   const authenticated = useAppSelector((state) => state.auth.isAuthenticated);
@@ -31,11 +31,16 @@ function GameOfferCard({ offer, gamePath }: { offer: GameOffer; gamePath: string
         <p className="mt-3 text-sm leading-6 text-white/55">{offer.description}</p>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <span>{formatPrice(offer.price)}</span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             {offer.requiresBaseGame && <span className="text-xs text-white/40">{t("Requires base game")}</span>}
             <button disabled={isLoading} onClick={act} className="rounded-lg border border-white/30 px-4 py-2 text-xs font-semibold disabled:opacity-40">
               {owned ? t("IN LIBRARY") : inCart ? t("VIEW IN CART") : t("ADD TO CART")}
             </button>
+            {giftable && offer.price > 0 && (
+              <Link className="rounded-lg border border-white/30 px-4 py-2 text-xs font-semibold hover:bg-white/10" to={`/gifts/send?gameId=${offer.gameId}&offerId=${offer.id}`}>
+                {t("Buy as a gift")}
+              </Link>
+            )}
           </div>
         </div>
       </div>

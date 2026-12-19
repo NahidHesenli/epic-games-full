@@ -265,6 +265,8 @@ public static class DependencyInjection
         services.AddScoped<ICartService, CartService>();
 
         services.AddScoped<ICheckoutService, CheckoutService>();
+        services.AddScoped<IGiftService, GiftService>();
+        services.AddHostedService<GiftExpirationService>();
         services.AddScoped<IOrderService, OrderService>();
         services.AddScoped<ILibraryService, LibraryService>();
         services.AddScoped<IHomepageService, HomepageService>();

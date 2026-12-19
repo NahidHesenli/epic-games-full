@@ -46,7 +46,7 @@ function HeroSlider() {
   if (isLoading) {
     return (
       <div className="flex gap-5 animate-pulse">
-        <div className="aspect-video flex-1 rounded-2xl bg-white/5" />
+        <div className="min-h-[280px] flex-1 rounded-2xl bg-white/5 sm:aspect-video lg:min-h-0" />
         <div className="hidden w-1/5 flex-col gap-3 lg:flex">
           {Array.from({ length: 5 }).map((_, index) => (
             <div key={index} className="flex-1 rounded-xl bg-white/5" />
@@ -74,7 +74,7 @@ function HeroSlider() {
   return (
     <section className="flex flex-col gap-4 lg:flex-row">
       <div
-        className="group relative min-h-[470px] sm:min-h-[400px] flex-1 overflow-hidden rounded-2xl bg-[#202024] lg:aspect-video lg:min-h-0"
+        className="group relative flex min-h-[280px] flex-1 items-end overflow-hidden rounded-2xl bg-[#202024] sm:aspect-[2/1] md:aspect-auto md:min-h-[400px] lg:aspect-video lg:min-h-0"
 
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -97,12 +97,12 @@ function HeroSlider() {
             />
           ))}
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/25 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-        <div key={game.id} className="absolute bottom-0 left-0 z-10 flex w-full max-w-[450px] animate-slide-content flex-col items-start gap-4 p-6 xl:p-10">
-          <h2 className="text-2xl font-black sm:text-3xl uppercase leading-tight xl:text-5xl">{game.title}</h2>
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/25 to-transparent md:block" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent md:from-black/70 md:via-transparent" />
+        <div key={game.id} className="relative z-10 flex w-full animate-slide-content flex-col items-start gap-2 px-4 pt-16 pb-4 md:absolute md:bottom-0 md:left-0 md:max-w-[450px] md:gap-4 md:p-6 xl:p-10">
+          <h2 className="text-xl font-black uppercase leading-tight md:text-3xl xl:text-5xl">{game.title}</h2>
           <span className="text-xs font-semibold tracking-wide">{t(game.status)}</span>
-          <p className="text-sm leading-relaxed text-white/90 xl:text-base">{game.description}</p>
+          <p className="line-clamp-2 text-sm leading-relaxed text-white/90 md:line-clamp-none xl:text-base">{game.description}</p>
           {game.discount && game.originalPrice !== undefined && game.originalPrice > game.price ? (
             <div className="flex flex-wrap items-center gap-3 text-base font-medium">
               <span className="rounded bg-epic-blue px-2 py-1 text-sm font-semibold text-black">-{game.discount}%</span>
@@ -113,7 +113,7 @@ function HeroSlider() {
             <span className="text-base font-medium">{game.price === 0 ? t("Free") : t("Starting at {price}", { price: formatPrice(game.price) })}</span>
           )}
           <div className="flex flex-wrap items-center gap-3">
-            <Link to={`/game/${game.slug}`} className="rounded-lg bg-white px-7 py-3.5 text-sm font-semibold text-black transition-colors hover:bg-[#dedede]">
+            <Link to={`/game/${game.slug}`} className="rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black transition-colors hover:bg-[#dedede] md:px-7 md:py-3.5">
               {game.price === 0 ? t("Play Now") : t("Buy Now")}
             </Link>
             <button type="button" aria-pressed={isWishlisted} disabled={wishlistBusy} onClick={() => void toggleWishlist()} className="flex items-center gap-2 rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-white/15">

@@ -48,12 +48,14 @@ public class OrderService : IOrderService
                 x.OrderNumber,
                 x.Status == OrderStatus.Completed
                     ? "completed"
-                    : "payment-failed",
+                    : x.Status == OrderStatus.GiftPending ? "gift-pending"
+                    : x.Status == OrderStatus.Refunded ? "refunded" : "payment-failed",
                 x.Currency,
                 x.Total,
                 x.Items.Count,
                 x.CreatedAt,
-                x.CompletedAt
+                x.CompletedAt,
+                _context.Gifts.Any(gift => gift.OrderId == x.Id)
             ))
             .ToListAsync(cancellationToken);
 
@@ -78,7 +80,9 @@ public class OrderService : IOrderService
                 cancellationToken
             );
 
-        return order is null ? null : CheckoutService.MapOrder(order);
+        if (order is null) return null;
+        var isGift = await _context.Gifts.AnyAsync(x => x.OrderId == order.Id, cancellationToken);
+        return CheckoutService.MapOrder(order) with { IsGift = isGift };
     }
 
     public async Task<PagedResult<AdminOrderSummaryDto>> GetAdminOrdersAsync(
@@ -110,7 +114,8 @@ public class OrderService : IOrderService
                 x.UserId,
                 x.Status == OrderStatus.Completed
                     ? "completed"
-                    : "payment-failed",
+                    : x.Status == OrderStatus.GiftPending ? "gift-pending"
+                    : x.Status == OrderStatus.Refunded ? "refunded" : "payment-failed",
                 x.Currency,
                 x.Total,
                 x.Items.Count,
@@ -135,6 +140,8 @@ public class OrderService : IOrderService
             .Include(x => x.Items)
             .SingleOrDefaultAsync(x => x.Id == orderId, cancellationToken);
 
-        return order is null ? null : CheckoutService.MapOrder(order);
+        if (order is null) return null;
+        var isGift = await _context.Gifts.AnyAsync(x => x.OrderId == order.Id, cancellationToken);
+        return CheckoutService.MapOrder(order) with { IsGift = isGift };
     }
 }

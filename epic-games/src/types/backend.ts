@@ -208,6 +208,7 @@ export interface BackendOrder {
   createdAt: string;
   completedAt: string | null;
   items: OrderItem[];
+  isGift: boolean;
 }
 export interface OrderSummary {
   id: string;
@@ -218,6 +219,50 @@ export interface OrderSummary {
   itemCount: number;
   createdAt: string;
   completedAt: string | null;
+  isGift: boolean;
+}
+export interface GiftProduct {
+  gameId: number;
+  offerId?: number;
+}
+export interface GiftQuote {
+  gameId: number;
+  offerId: number | null;
+  title: string;
+  gameSlug: string;
+  image: string | null;
+  price: number;
+  checkoutEnabled: boolean;
+}
+export type GiftStatus = "pending" | "scheduled" | "accepted" | "declined" | "expired" | "already-owned" | "unavailable";
+export interface StoreGift {
+  id: string;
+  orderNumber: string;
+  productName: string;
+  gameSlug: string;
+  image: string | null;
+  senderName: string;
+  recipientName: string;
+  message: string;
+  price: number;
+  sentAt: string;
+  deliverAt: string;
+  expiresAt: string;
+  resolvedAt: string | null;
+  status: GiftStatus;
+}
+export interface GiftResult {
+  message: string;
+  gift: StoreGift | null;
+}
+export interface SendGiftRequest extends GiftProduct {
+  requestId: string;
+  recipientEmail: string;
+  message?: string;
+  deliverAt?: string;
+  expectedPrice: number;
+  acceptedTerms: boolean;
+  simulatePayment: boolean;
 }
 export interface CheckoutResult {
   succeeded: boolean;

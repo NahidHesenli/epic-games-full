@@ -174,6 +174,7 @@ public class CheckoutService : ICheckoutService
             await _context.SaveChangesAsync(cancellationToken);
 
             await GrantEntitlementsAsync(
+                _context,
                 userId,
                 order,
                 now,
@@ -218,13 +219,15 @@ public class CheckoutService : ICheckoutService
         }
     }
 
-    private async Task GrantEntitlementsAsync(
+    internal static async Task GrantEntitlementsAsync(
+        AppDbContext context,
         Guid userId,
         Order order,
         DateTimeOffset acquiredAt,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken,
+        int[]? giftedDlcIds = null)
     {
-        var existing = await _context.UserEntitlements
+        var existing = await context.UserEntitlements
             .Where(x => x.UserId == userId)
             .Select(x => new { x.GameId, x.GameOfferId, x.Type })
             .ToListAsync(cancellationToken);
@@ -244,7 +247,13 @@ public class CheckoutService : ICheckoutService
             .Select(x => x.GameOfferId!.Value)
             .ToArray();
 
-        var includedDlcs = await _context.EditionIncludedDlcs
+        var includedDlcs = giftedDlcIds is not null
+            ? editionIds.SelectMany(id => giftedDlcIds.Select(dlcId => new EditionIncludedDlc
+            {
+                EditionOfferId = id,
+                DlcOfferId = dlcId
+            })).ToList()
+            : await context.EditionIncludedDlcs
             .AsNoTracking()
             .Where(x => editionIds.Contains(x.EditionOfferId))
             .ToListAsync(cancellationToken);
@@ -260,7 +269,7 @@ public class CheckoutService : ICheckoutService
             var offerId = item.GameOfferId!.Value;
             if (ownedOffers.Add(offerId))
             {
-                _context.UserEntitlements.Add(CreateEntitlement(
+                context.UserEntitlements.Add(CreateEntitlement(
                     userId,
                     item.GameId,
                     offerId,
@@ -282,7 +291,7 @@ public class CheckoutService : ICheckoutService
                 {
                     if (ownedOffers.Add(included.DlcOfferId))
                     {
-                        _context.UserEntitlements.Add(CreateEntitlement(
+                        context.UserEntitlements.Add(CreateEntitlement(
                             userId,
                             item.GameId,
                             included.DlcOfferId,
@@ -303,7 +312,7 @@ public class CheckoutService : ICheckoutService
                 return;
             }
 
-            _context.UserEntitlements.Add(CreateEntitlement(
+            context.UserEntitlements.Add(CreateEntitlement(
                 userId,
                 sourceItem.GameId,
                 null,
@@ -428,7 +437,7 @@ public class CheckoutService : ICheckoutService
         return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(canonical)));
     }
 
-    private static string CreateOrderNumber(DateTimeOffset now)
+    internal static string CreateOrderNumber(DateTimeOffset now)
     {
         var randomPart = Guid.NewGuid().ToString("N")[..24];
         return $"EGS-{now:yyyyMMdd}-{randomPart}".ToUpperInvariant();
@@ -489,7 +498,13 @@ public class CheckoutService : ICheckoutService
         return new OrderDto(
             order.Id,
             order.OrderNumber,
-            order.Status == OrderStatus.Completed ? "completed" : "payment-failed",
+            order.Status switch
+            {
+                OrderStatus.Completed => "completed",
+                OrderStatus.GiftPending => "gift-pending",
+                OrderStatus.Refunded => "refunded",
+                _ => "payment-failed"
+            },
             order.Currency,
             order.Subtotal,
             order.DiscountAmount,

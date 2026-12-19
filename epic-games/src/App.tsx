@@ -10,6 +10,8 @@ const Discover = lazy(() => import("./pages/Discover/Discover"));
 const Browse = lazy(() => import("./pages/Browse/Browse"));
 const GameDetails = lazy(() => import("./pages/GameDetails/GameDetails"));
 const Wishlist = lazy(() => import("./pages/Wishlist/Wishlist"));
+const Gifts = lazy(() => import("./pages/Gifts/Gifts"));
+const SendGift = lazy(() => import("./pages/Gifts/SendGift"));
 const Cart = lazy(() => import("./pages/Cart/Cart"));
 const Checkout = lazy(() => import("./pages/Checkout/Checkout"));
 const OrderSuccess = lazy(() => import("./pages/OrderSuccess/OrderSuccess"));
@@ -43,6 +45,8 @@ function App() {
           <Route path="distribute" element={<Distribute />} />
           <Route element={<ProtectedRoute />}>
             <Route path="wishlist" element={<Wishlist />} />
+            <Route path="gifts" element={<Gifts />} />
+            <Route path="gifts/send" element={<SendGift />} />
             <Route path="cart" element={<Cart />} />
             <Route path="checkout" element={<Checkout />} />
             <Route path="order-success/:orderId" element={<OrderSuccess />} />

@@ -21,7 +21,8 @@ public record OrderDto(
     decimal Total,
     DateTimeOffset CreatedAt,
     DateTimeOffset? CompletedAt,
-    IReadOnlyList<OrderItemDto> Items
+    IReadOnlyList<OrderItemDto> Items,
+    bool IsGift = false
 );
 
 public record OrderSummaryDto(
@@ -32,7 +33,8 @@ public record OrderSummaryDto(
     decimal Total,
     int ItemCount,
     DateTimeOffset CreatedAt,
-    DateTimeOffset? CompletedAt
+    DateTimeOffset? CompletedAt,
+    bool IsGift = false
 );
 
 public record OrderItemDto(

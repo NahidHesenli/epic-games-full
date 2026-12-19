@@ -53,6 +53,7 @@ public DbSet<NewsArticle> NewsArticles
         => Set<UserEntitlement>();
 
     public DbSet<Order> Orders => Set<Order>();
+    public DbSet<Gift> Gifts => Set<Gift>();
 
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
 

@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { CheckCircle2, Receipt } from "lucide-react";
 import EmptyState from "../../components/EmptyState/EmptyState";
 import { useGetOrderQuery } from "../../services/backendApi";
@@ -20,6 +20,7 @@ function OrderSuccess() {
       </div>
     );
   if (!order) return <EmptyState icon={Receipt} title={t("Order not found")} actionLabel={t("View Transactions")} actionLink="/orders" />;
+  if (order.isGift) return <Navigate to="/gifts?view=sent" replace />;
   return (
     <div className="mx-auto max-w-[850px] pb-20">
       <div className="mb-8 text-center">

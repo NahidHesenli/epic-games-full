@@ -119,7 +119,8 @@ public class LibraryService : ILibraryService
                     : null,
                 x.SourceOrderItem != null
                     ? (decimal?)x.SourceOrderItem.FinalPrice
-                    : null
+                    : null,
+                x.Order != null && x.Order.UserId != x.UserId
             ))
             .ToListAsync(cancellationToken);
 
@@ -214,7 +215,8 @@ public class LibraryService : ILibraryService
                     : null,
                 x.SourceOrderItem != null
                     ? (decimal?)x.SourceOrderItem.FinalPrice
-                    : null
+                    : null,
+                x.Order != null && x.Order.UserId != x.UserId
             ))
             .FirstOrDefaultAsync(cancellationToken);
 
@@ -258,7 +260,8 @@ public class LibraryService : ILibraryService
                     : null,
                 x.SourceOrderItem != null
                     ? (decimal?)x.SourceOrderItem.FinalPrice
-                    : null
+                    : null,
+                x.Order != null && x.Order.UserId != x.UserId
             ))
             .SingleOrDefaultAsync(cancellationToken);
 
@@ -293,6 +296,8 @@ public class LibraryService : ILibraryService
 
     private static string GetSource(EntitlementRow row)
     {
+        if (row.IsGift) return "gift";
+
         if (!row.SourceProductType.HasValue)
         {
             return "legacy";
@@ -332,6 +337,7 @@ public class LibraryService : ILibraryService
         CartItemType? SourceProductType,
         int? SourceOfferId,
         decimal? SourceBasePrice,
-        decimal? SourceFinalPrice
+        decimal? SourceFinalPrice,
+        bool IsGift
     );
 }
