@@ -63,6 +63,7 @@ function App() {
         <Route element={<SupportLayout />}>
           <Route path="support" element={<Support />} />
           <Route path="support/*" element={<NotFound />} />
+          <Route path="404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route element={<AuthLayout />}>

@@ -94,6 +94,10 @@ function GameDetails() {
         <div className="h-[560px] rounded-xl bg-white/5" />
       </div>
     );
+  if (detailsQuery.error && "status" in detailsQuery.error && detailsQuery.error.status === 404) {
+    return <Navigate to="/404" replace />;
+  }
+
   if (detailsQuery.isError)
     return (
       <div className="py-20 text-center">

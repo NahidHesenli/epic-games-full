@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { Check, Gamepad2, LockKeyhole, Play, SlidersHorizontal, Square, Trophy } from "lucide-react";
 import AchievementBadge from "../../components/AchievementBadge/AchievementBadge";
 import EmptyState from "../../components/EmptyState/EmptyState";
@@ -112,7 +112,7 @@ export default function GameAchievements() {
   const { slug = "" } = useParams();
   const location = useLocation();
   const authenticated = useAppSelector((state) => state.auth.isAuthenticated);
-  const { currentData: game, isFetching, isError, refetch } = useGetGameAchievementsQuery(slug, { skip: !slug, refetchOnMountOrArgChange: true });
+  const { currentData: game, isFetching, isError, error, refetch } = useGetGameAchievementsQuery(slug, { skip: !slug, refetchOnMountOrArgChange: true });
   const [track, { isLoading: tracking }] = useTrackAchievementSessionMutation();
   const [filter, setFilter] = useState("all");
   const [tier, setTier] = useState("all");
@@ -136,6 +136,10 @@ export default function GameAchievements() {
         {t("Loading...")}
       </p>
     );
+  if (error && "status" in error && error.status === 404) {
+    return <Navigate to="/404" replace />;
+  }
+
   if (isError || !game)
     return (
       <div className="space-y-4 py-16 text-center" role="alert">
