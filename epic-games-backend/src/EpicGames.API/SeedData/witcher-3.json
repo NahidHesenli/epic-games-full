@@ -1,0 +1,122 @@
+{
+  "games": [
+    {
+      "slug": "the-witcher-3-wild-hunt",
+      "title": "The Witcher 3: Wild Hunt — Remastered",
+      "description": "Play as Geralt of Rivia, a monster hunter searching for Ciri across a war-torn open world.",
+      "about": "Follow Ciri's trail across the Continent, take on monster contracts, and face choices that shape Geralt's story. Hearts of Stone and Blood and Wine are available at no extra cost to base game owners, and the Complete Edition bundles both expansions with the game. Songs of the Past is an upcoming expansion.",
+      "price": 49.99,
+      "developer": "CD PROJEKT RED S.A.",
+      "publisher": "CD PROJEKT RED S.A.",
+      "releaseDate": "2020-05-14",
+      "cover": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-s2-1200x1600-d45f5f108554.jpg",
+      "banner": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-s1-2560x1440-cfc1c384744d.jpg",
+      "logo": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-ic1-400x400-39ecddf1cc77.png",
+      "media": [
+        {
+          "type": "Video",
+          "url": "https://media-cdn.epicgames.com/598702f38ff9469b94a637eae871ad0b/598702f38ff9469b94a637eae871ad0b.m3u8",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1c-00-1920x1080-ee8358cd8883.jpg"
+        },
+        {
+          "type": "Video",
+          "url": "https://media-cdn.epicgames.com/c2531f387a42470197b939cc02e475b4/c2531f387a42470197b939cc02e475b4.m3u8",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1c-01-1920x1080-aa946a7a6735.jpg"
+        },
+        {
+          "type": "Image",
+          "url": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-01-1920x1080-8869fa6cdc96.jpg",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-01-1920x1080-8869fa6cdc96.jpg"
+        },
+        {
+          "type": "Image",
+          "url": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-02-1920x1080-1295749a2ef4.jpg",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-02-1920x1080-1295749a2ef4.jpg"
+        },
+        {
+          "type": "Image",
+          "url": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-03-1920x1080-24c8f2997f41.jpg",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-03-1920x1080-24c8f2997f41.jpg"
+        },
+        {
+          "type": "Image",
+          "url": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-04-1920x1080-a76e68321990.jpg",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-04-1920x1080-a76e68321990.jpg"
+        },
+        {
+          "type": "Image",
+          "url": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-05-1920x1080-ac4ebacf1833.jpg",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-05-1920x1080-ac4ebacf1833.jpg"
+        },
+        {
+          "type": "Image",
+          "url": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-06-1920x1080-888a74f299d6.jpg",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-06-1920x1080-888a74f299d6.jpg"
+        },
+        {
+          "type": "Image",
+          "url": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-07-1920x1080-7dce3a5550fc.jpg",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-07-1920x1080-7dce3a5550fc.jpg"
+        },
+        {
+          "type": "Image",
+          "url": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-08-1920x1080-c0c3c14a519f.jpg",
+          "thumbnail": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-g1a-08-1920x1080-c0c3c14a519f.jpg"
+        }
+      ],
+      "genres": [
+        "adventure",
+        "fantasy",
+        "open-world",
+        "rpg"
+      ],
+      "features": [
+        "cloud-saves",
+        "controller-support",
+        "single-player"
+      ],
+      "platforms": [
+        "windows"
+      ],
+      "offers": [
+        {
+          "slug": "complete-edition",
+          "title": "The Witcher 3: Wild Hunt — Complete Edition",
+          "description": "Includes the base game, Hearts of Stone, and Blood and Wine in one package.",
+          "type": "Edition",
+          "price": 49.99,
+          "image": "https://cdn2.unrealengine.com/egs-thewitcher3wildhuntcompleteedition-cdprojektred-s1-2560x1440-cfc1c384744d.jpg",
+          "includedDlcs": ["hearts-of-stone", "blood-and-wine"]
+        },
+        {
+          "slug": "hearts-of-stone",
+          "title": "Hearts of Stone",
+          "description": "Take on a contract from the Man of Glass and follow it through Oxenfurt and No Man's Land. Included with the Complete Edition.",
+          "type": "DLC",
+          "price": 0,
+          "image": "https://public.cdn.cdpr.app/static/thewitcher.com/news/witcher3/full/witcher3_en_1444691063.jpg",
+          "includedDlcs": []
+        },
+        {
+          "slug": "blood-and-wine",
+          "title": "Blood and Wine",
+          "description": "Travel to Toussaint to investigate a series of killings. Included with the Complete Edition.",
+          "type": "DLC",
+          "price": 0,
+          "image": "https://public.cdn.cdpr.app/common/news/4605cf1503e88b5e28310a300d054bbe_q90_1920x1080_1.png",
+          "includedDlcs": []
+        },
+        {
+          "slug": "redkit",
+          "title": "The Witcher 3 REDkit",
+          "description": "Use CD PROJEKT RED's PC editor to create quests, characters, and environments for The Witcher 3.",
+          "type": "DLC",
+          "price": 0,
+          "image": "https://cdn2.unrealengine.com/egs-thewitcher3redkit-cdprojektred-dlc-s1-2560x1440-a65f0eb69f14.jpg",
+          "includedDlcs": []
+        }
+      ]
+    }
+  ],
+  "updates": []
+}

@@ -7008,39 +7008,108 @@
         },
         {
           "slug": "addon-435870",
-          "title": "Fallout 4 - Automatron",
-          "description": "Add-on for Fallout 4.",
+          "title": "Fallout 4: Automatron",
+          "description": "Track down the Mechanist and build robot companions from recovered parts.",
           "type": "DLC",
           "price": 9.99,
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435870/header.jpg?t=1533677288",
+          "image": "https://cdn1.epicgames.com/offer/9c1a74145a9145ec803d7452e80819a0/EGS_Fallout4Automatron_BethesdaGameStudios_DLC_G1C_00_1920x1080-cfd7d16afa4d449ee9979114c3683233",
           "includedDlcs": []
         },
         {
           "slug": "addon-435880",
-          "title": "Fallout 4 - Wasteland Workshop",
-          "description": "Add-on for Fallout 4.",
+          "title": "Fallout 4: Wasteland Workshop",
+          "description": "Add traps, cages and new construction pieces to your settlements.",
           "type": "DLC",
           "price": 4.99,
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435880/header.jpg?t=1588614707",
+          "image": "https://cdn1.epicgames.com/offer/9c1a74145a9145ec803d7452e80819a0/EGS_Fallout4WastelandWorkshop_BethesdaGameStudios_DLC_G1A_00_1920x1080-a0ad7634a5d04c7b18b19abf140d9ddd",
           "includedDlcs": []
         },
         {
           "slug": "addon-435881",
-          "title": "Fallout 4 Far Harbor",
-          "description": "Add-on for Fallout 4.",
+          "title": "Fallout 4: Far Harbor",
+          "description": "Investigate a missing person on an island off the coast of Maine.",
           "type": "DLC",
           "price": 14.99,
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435881/header.jpg?t=1533677062",
+          "image": "https://cdn1.epicgames.com/offer/9c1a74145a9145ec803d7452e80819a0/EGS_Fallout4FarHarbor_BethesdaGameStudios_DLC_G1C_00_1920x1080-c4d8ce72ce5cc1e140d393bcbe81f329",
           "includedDlcs": []
         },
         {
           "slug": "addon-490650",
-          "title": "Fallout 4 Nuka-World",
-          "description": "Add-on for Fallout 4.",
+          "title": "Fallout 4: Nuka-World",
+          "description": "Explore a former amusement park taken over by raider gangs.",
           "type": "DLC",
           "price": 9.99,
-          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/490650/header.jpg?t=1533677228",
+          "image": "https://cdn1.epicgames.com/offer/9c1a74145a9145ec803d7452e80819a0/EGS_Fallout4NukaWorld_BethesdaGameStudios_DLC_G1A_02_1920x1080-599edef2a24a9c346b3ed042a33c9b9d",
           "includedDlcs": []
+        },
+        {
+          "slug": "contraptions-workshop",
+          "title": "Fallout 4: Contraptions Workshop",
+          "description": "Build assembly lines, elevators and other machinery in your settlements.",
+          "type": "DLC",
+          "price": 4.99,
+          "image": "https://cdn1.epicgames.com/offer/9c1a74145a9145ec803d7452e80819a0/EGS_Fallout4ContraptionsWorkshop_BethesdaGameStudios_DLC_G1A_00_1920x1080-aeefdb15b0f63bac2b6afece581703f9",
+          "includedDlcs": []
+        },
+        {
+          "slug": "vault-tec-workshop",
+          "title": "Fallout 4: Vault-Tec Workshop",
+          "description": "Build and manage an underground vault with Vault-Tec equipment.",
+          "type": "DLC",
+          "price": 4.99,
+          "image": "https://cdn1.epicgames.com/offer/9c1a74145a9145ec803d7452e80819a0/EGS_Fallout4VaultTecWorkshop_BethesdaGameStudios_DLC_G1A_00_1920x1080-cf6fb03afb2f12a1b9183c0ab7275af1",
+          "includedDlcs": []
+        },
+        {
+          "slug": "high-resolution-texture-pack",
+          "title": "Fallout 4: High Resolution Texture Pack",
+          "description": "Upgrade the detail of buildings, terrain and other scenery with optional high-resolution textures.",
+          "type": "DLC",
+          "price": 0,
+          "image": "https://cdn1.epicgames.com/offer/9c1a74145a9145ec803d7452e80819a0/EGS_Fallout4HighResolutionTexturePack_BethesdaGameStudios_DLC_IC1_200x200-b2a2aa311cadd622ffa21bb715fb1d79",
+          "includedDlcs": []
+        },
+        {
+          "slug": "creations-bundle",
+          "title": "Fallout 4: Creations Bundle",
+          "description": "Adds over 150 Creation Club items, including weapons, outfits and settlement building pieces.",
+          "type": "DLC",
+          "price": 19.99,
+          "image": "https://cdn1.epicgames.com/offer/9c1a74145a9145ec803d7452e80819a0/EGS_Fallout4CreationsBundle_BethesdaGameStudios_DLC_S1_2560x1440-5fc23645bd409c0719efb60899ad7ff3",
+          "includedDlcs": []
+        },
+        {
+          "slug": "game-of-the-year-edition",
+          "title": "Fallout 4: Game of the Year Edition",
+          "description": "Includes the base game and all six official expansions.",
+          "type": "Edition",
+          "price": 39.99,
+          "image": "https://cdn2.unrealengine.com/egs-fallout4gameoftheyearedition-bethesdagamestudios-editions-s1-2560x1440-198799b22508.jpg",
+          "includedDlcs": [
+            "addon-435870",
+            "addon-435880",
+            "addon-435881",
+            "addon-490650",
+            "contraptions-workshop",
+            "vault-tec-workshop"
+          ]
+        },
+        {
+          "slug": "anniversary-edition",
+          "title": "Fallout 4: Anniversary Edition",
+          "description": "Includes the base game, all six official expansions and the Creations Bundle.",
+          "type": "Edition",
+          "price": 59.99,
+          "image": "https://cdn2.unrealengine.com/egs-fallout4anniversaryedition-bethesdagamestudios-editions-s1-2560x1440-2b0ba6de8e9d.jpg",
+          "includedDlcs": [
+            "addon-435870",
+            "addon-435880",
+            "addon-435881",
+            "addon-490650",
+            "contraptions-workshop",
+            "vault-tec-workshop",
+            "creations-bundle"
+          ]
         }
       ],
       "sourceAppId": 377160,
