@@ -4,7 +4,7 @@ import { FaFacebookF, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { useLanguage } from "../../i18n/language";
 
-const refundPolicyUrl = "https://www.epicgames.com/site/store-refund-policy";
+const refundPolicyUrl = "https://legal.epicgames.com/store/refund-policy?lang=en-US";
 
 const footerGroups = [
   {
@@ -22,20 +22,20 @@ const footerGroups = [
   {
     title: "Marketplaces",
     links: [
-      { label: "Epic Games Store", url: "/" },
+      { label: "Epic Games Store", url: "https://store.epicgames.com/" },
       { label: "Fab", url: "https://www.fab.com" },
-      { label: "Quixel Megascans on Fab", url: "https://www.fab.com" },
-      { label: "Quixel Megaplants on Fab", url: "https://www.fab.com" },
+      { label: "Quixel Megascans on Fab", url: "https://www.fab.com/sellers/Quixel%20Megascans" },
+      { label: "Quixel Megaplants on Fab", url: "https://www.fab.com/sellers/Quixel%20Megaplants" },
       { label: "Store Refund Policy", url: refundPolicyUrl },
-      { label: "Store EULA", url: "https://www.epicgames.com/site/store-eula" }
+      { label: "Store EULA", url: "https://legal.epicgames.com/store/eula?lang=en-US" }
     ]
   },
   {
     title: "Tools",
     links: [
       { label: "Unreal Engine", url: "https://www.unrealengine.com" },
-      { label: "UEFN", url: "https://www.fortnite.com" },
-      { label: "MetaHuman", url: "https://www.metahuman.com" },
+      { label: "UEFN", url: "https://www.fortnite.com/developer/tools" },
+      { label: "MetaHuman", url: "https://www.metahuman.com/en-US" },
       { label: "Twinmotion", url: "https://www.twinmotion.com" },
       { label: "RealityScan", url: "https://www.realityscan.com" },
       { label: "RAD Game Tools", url: "https://www.radgametools.com" }
@@ -44,22 +44,22 @@ const footerGroups = [
   {
     title: "Online Services",
     links: [
-      { label: "Epic Online Services", url: "https://onlineservices.epicgames.com" },
+      { label: "Epic Online Services", url: "https://onlineservices.epicgames.com/?lang=en-US" },
       { label: "Kids Web Services", url: "https://www.kidswebservices.com" },
-      { label: "Services Agreement", url: "https://onlineservices.epicgames.com" },
-      { label: "Acceptable Use Policy", url: "https://onlineservices.epicgames.com" },
-      { label: "Trust Statement", url: "https://onlineservices.epicgames.com" },
-      { label: "Subprocessor List", url: "https://onlineservices.epicgames.com" }
+      { label: "Services Agreement", url: "https://onlineservices.epicgames.com/services/terms/agreements?lang=en-US" },
+      { label: "Acceptable Use Policy", url: "https://onlineservices.epicgames.com/services/terms/aup?lang=en-US" },
+      { label: "Trust Statement", url: "https://onlineservices.epicgames.com/services/terms/trust-statement?lang=en-US" },
+      { label: "Subprocessor List", url: "https://onlineservices.epicgames.com/services/terms/subprocessors?lang=en-US" }
     ]
   },
   {
     title: "Company",
     links: [
       { label: "About", url: "https://www.epicgames.com/site/about" },
-      { label: "Newsroom", url: "/news" },
+      { label: "Newsroom", url: "https://www.epicgames.com/site/news" },
       { label: "Careers", url: "https://www.epicgames.com/site/careers" },
-      { label: "Students", url: "https://www.epicgames.com/site/careers" },
-      { label: "UX Research", url: "https://www.epicgames.com" }
+      { label: "Students", url: "https://www.epicgames.com/site/earlycareers" },
+      { label: "UX Research", url: "https://www.epicgames.com/site/ux" }
     ]
   },
   {
@@ -67,22 +67,22 @@ const footerGroups = [
     links: [
       { label: "Dev Community", url: "https://dev.epicgames.com/community" },
       { label: "MegaGrants", url: "https://www.unrealengine.com/megagrants" },
-      { label: "Support-A-Creator", url: "https://www.epicgames.com" },
-      { label: "Creator Agreement", url: "https://www.epicgames.com" },
-      { label: "Distribute on Epic Games", url: "/distribute" },
-      { label: "Unreal Engine Branding Guidelines", url: "https://www.unrealengine.com" },
-      { label: "Fan Art Policy", url: "https://www.epicgames.com/site/fan-art-policy" },
-      { label: "Community Rules", url: "https://www.epicgames.com/site/community-rules" },
-      { label: "EU Digital Services Act Inquiries", url: "https://www.epicgames.com" },
-      { label: "Epic Pro Support", url: "/support" }
+      { label: "Support-A-Creator", url: "https://sac.epicgames.com/" },
+      { label: "Creator Agreement", url: "https://legal.epicgames.com/fortnite/eula/sac?lang=en-US" },
+      { label: "Distribute on Epic Games", url: "https://store.epicgames.com/distribution" },
+      { label: "Unreal Engine Branding Guidelines", url: "https://www.unrealengine.com/branding-guidelines-and-trademark-usage" },
+      { label: "Fan Art Policy", url: "https://legal.epicgames.com/epicgames/fan-art-policy?lang=en-US" },
+      { label: "Community Rules", url: "https://legal.epicgames.com/epicgames/community-rules?lang=en-US" },
+      { label: "EU Digital Services Act Inquiries", url: "https://safety.epicgames.com/transparency-reports/european-union" },
+      { label: "Epic Pro Support", url: "https://www.epicgames.com/help/c-32735058/c-41306195/a17429611?lang=en-US" }
     ]
   }
 ];
 
 const policyLinks = [
-  { label: "Terms of service", url: "https://www.epicgames.com/site/tos" },
-  { label: "Privacy policy", url: "https://www.epicgames.com/site/privacypolicy" },
-  { label: "Safety & security", url: "/support" },
+  { label: "Terms of service", url: "https://legal.epicgames.com/epicgames/tos?lang=en-US" },
+  { label: "Privacy policy", url: "https://legal.epicgames.com/epicgames/privacy-policy?lang=en-US" },
+  { label: "Safety & security", url: "https://safety.epicgames.com/en-US" },
   { label: "Store refund policy", url: refundPolicyUrl },
   { label: "Publisher Index", url: "https://store.epicgames.com/publisher-index" }
 ];
@@ -101,7 +101,7 @@ const socials = [
   {
     label: "YouTube",
     icon: FaYoutube,
-    url: "https://www.youtube.com/@EpicGames"
+    url: "https://www.youtube.com/@EpicGamesStore"
   }
 ];
 
