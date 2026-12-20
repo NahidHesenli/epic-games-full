@@ -80,8 +80,8 @@ function GamePurchasePanel({ game, details, discountEndsAt, hasOffers }: { game:
       <span className="mt-1 w-fit rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold">{t(game.type ?? "Base Game")}</span>
       <div className="flex flex-wrap items-center gap-3 py-2">
         {!!game.discount && <span className="rounded-md bg-epic-blue px-2.5 py-1.5 text-xs font-bold text-black">-{game.discount}%</span>}
-        {game.originalPrice !== undefined && game.originalPrice > game.price && <span className="text-sm text-white/40 line-through">{formatPrice(game.originalPrice)}</span>}
-        <span className="text-xl font-semibold">{upcoming ? t("Coming Soon") : formatPrice(game.price)}</span>
+        {game.originalPrice !== undefined && game.originalPrice > game.price && <span className="text-sm text-white/40 line-through">{formatPrice(game.originalPrice, t)}</span>}
+        <span className="text-xl font-semibold">{upcoming ? t("Coming Soon") : formatPrice(game.price, t)}</span>
       </div>
       {!upcoming && discountEndsAt && (
         <p className="text-xs text-white/60">

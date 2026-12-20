@@ -36,13 +36,13 @@ function OrderSuccess() {
                 <p className="font-medium">{item.productName}</p>
                 <p className="mt-1 text-xs text-white/45">{item.productType}</p>
               </div>
-              <span>{formatPrice(item.finalPrice)}</span>
+              <span>{formatPrice(item.finalPrice, t)}</span>
             </div>
           ))}
         </div>
         <div className="mt-6 flex justify-between text-xl font-semibold">
           <span>{t("Total")}</span>
-          <span>{formatPrice(order.total)}</span>
+          <span>{formatPrice(order.total, t)}</span>
         </div>
       </section>
       <div className="mt-8 flex flex-wrap justify-center gap-4">

@@ -17,6 +17,8 @@ const categoryIcons: Record<string, LucideIcon> = {
 };
 
 function CategoryCard({ category }: { category: GameCategory }) {
+  const { t } = useLanguage();
+  const name = t(category.name);
   const [imageError, setImageError] = useState(false);
 
   const Icon = categoryIcons[category.slug] ?? Gamepad2;
@@ -27,10 +29,10 @@ function CategoryCard({ category }: { category: GameCategory }) {
         {imageError ? (
           <Icon size={48} strokeWidth={1.3} className="text-white/50 transition-all duration-300 group-hover:text-epic-blue" />
         ) : (
-          <MediaImage src={category.image ?? ""} alt={category.name} loading="lazy" onError={() => setImageError(true)} className="h-full w-full rounded-lg object-cover group-hover:scale-105" />
+          <MediaImage src={category.image ?? ""} alt={name} loading="lazy" onError={() => setImageError(true)} className="h-full w-full rounded-lg object-cover group-hover:scale-105" />
         )}
       </div>
-      <h3 className="text-base font-semibold sm:text-lg">{category.name}</h3>
+      <h3 className="text-base font-semibold sm:text-lg">{name}</h3>
     </Link>
   );
 }

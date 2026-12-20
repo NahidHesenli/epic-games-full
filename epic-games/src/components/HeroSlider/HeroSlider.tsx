@@ -112,11 +112,11 @@ function HeroSlider() {
           {game.discount && game.originalPrice !== undefined && game.originalPrice > game.price ? (
             <div className="flex flex-wrap items-center gap-3 text-base font-medium">
               <span className="rounded bg-epic-blue px-2 py-1 text-sm font-semibold text-black">-{game.discount}%</span>
-              <span className="text-white/65 line-through">{formatPrice(game.originalPrice)}</span>
-              <span>{formatPrice(game.price)}</span>
+              <span className="text-white/65 line-through">{formatPrice(game.originalPrice, t)}</span>
+              <span>{formatPrice(game.price, t)}</span>
             </div>
           ) : (
-            <span className="text-base font-medium">{game.price === 0 ? t("Free") : t("Starting at {price}", { price: formatPrice(game.price) })}</span>
+            <span className="text-base font-medium">{game.price === 0 ? t("Free") : t("Starting at {price}", { price: formatPrice(game.price, t) })}</span>
           )}
           <div className="flex flex-wrap items-center gap-3">
             <Link to={gamePath} className="pointer-events-auto flex min-h-11 items-center rounded-lg bg-white px-4 text-sm font-semibold text-black transition-colors hover:bg-[#dedede] md:min-h-12 md:px-7">

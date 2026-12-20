@@ -53,8 +53,8 @@ function ShoppingGameCard({ game, mode, cartItemId }: { game: FeaturedGame; mode
         </Link>
         <div className="flex flex-wrap items-center gap-3">
           {!!game.discount && <span className="rounded-md bg-epic-blue px-2.5 py-1.5 text-xs font-bold text-black">-{game.discount}%</span>}
-          {game.originalPrice !== undefined && game.originalPrice > game.price && <span className="text-sm text-white/40 line-through">{formatPrice(game.originalPrice)}</span>}
-          <span>{game.releaseStatus === "upcoming" ? t("Coming Soon") : formatPrice(game.price)}</span>
+          {game.originalPrice !== undefined && game.originalPrice > game.price && <span className="text-sm text-white/40 line-through">{formatPrice(game.originalPrice, t)}</span>}
+          <span>{game.releaseStatus === "upcoming" ? t("Coming Soon") : formatPrice(game.price, t)}</span>
         </div>
         {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
         <div className="mt-auto flex flex-wrap items-center justify-end gap-4 pt-2">

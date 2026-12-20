@@ -126,21 +126,23 @@ function StoreNavbar() {
               </NavLink>
             </>
           )}
-          <NavLink
-            to="/gifts"
-            aria-label={t("Gifts")}
-            className={({ isActive }) =>
-              `relative flex size-10 items-center justify-center rounded-lg text-sm hover:text-white md:size-auto md:gap-2 ${isActive ? "text-white" : "text-white/60"}`
-            }
-          >
-            <span className="hidden lg:block">{t("Gifts")}</span>
-            <Gift size={22} className="lg:hidden" />
-            {!!gifts?.count && (
-              <span className="absolute top-0 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-epic-blue px-1 text-[10px] font-semibold text-black md:static md:h-5 md:min-w-5 md:bg-white md:text-xs">
-                {gifts.count > 99 ? "99+" : gifts.count}
-              </span>
-            )}
-          </NavLink>
+          {authenticated && (
+            <NavLink
+              to="/gifts"
+              aria-label={t("Gifts")}
+              className={({ isActive }) =>
+                `relative flex size-10 items-center justify-center rounded-lg text-sm hover:text-white md:size-auto md:gap-2 ${isActive ? "text-white" : "text-white/60"}`
+              }
+            >
+              <span className="hidden lg:block">{t("Gifts")}</span>
+              <Gift size={22} className="lg:hidden" />
+              {!!gifts?.count && (
+                <span className="absolute top-0 right-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-epic-blue px-1 text-[10px] font-semibold text-black md:static md:h-5 md:min-w-5 md:bg-white md:text-xs">
+                  {gifts.count > 99 ? "99+" : gifts.count}
+                </span>
+              )}
+            </NavLink>
+          )}
           {authenticated && (
             <NavLink
               to="/cart"

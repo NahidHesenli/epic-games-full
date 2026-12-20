@@ -39,7 +39,7 @@ function OrderHistory() {
                   </p>
                 </div>
                 <div className="text-right">
-                  <p>{formatPrice(order.total)}</p>
+                  <p>{formatPrice(order.total, t)}</p>
                   <p className="mt-2 text-xs uppercase text-white/45">{t(order.status === "gift-pending" ? "Gift pending" : order.status === "refunded" ? "Refunded" : order.status)}</p>
                 </div>
               </Link>

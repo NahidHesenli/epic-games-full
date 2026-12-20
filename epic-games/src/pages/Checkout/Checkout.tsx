@@ -130,7 +130,7 @@ function Checkout() {
                 <MediaImage src={backendMediaUrl(item.image)} alt="" className="h-20 w-14 rounded object-cover" />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{item.title}</p>
-                  <p className="mt-2 text-sm text-white/60">{formatPrice(item.price)}</p>
+                  <p className="mt-2 text-sm text-white/60">{formatPrice(item.price, t)}</p>
                 </div>
               </div>
             ))}

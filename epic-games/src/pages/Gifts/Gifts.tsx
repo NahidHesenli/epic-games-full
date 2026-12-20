@@ -62,7 +62,7 @@ function GiftCard({ gift }: { gift: StoreGift }) {
             <span className={`rounded-md px-2 py-1 text-xs font-medium ${gift.status === "accepted" ? "bg-green-400/15 text-green-300" : "bg-white/10 text-white/80"}`}>
               {t(statuses[gift.status])}
             </span>
-            {sent && <span className="text-sm font-medium tabular-nums">{formatPrice(gift.price)}</span>}
+            {sent && <span className="text-sm font-medium tabular-nums">{formatPrice(gift.price, t)}</span>}
           </div>
           <h2 className="mt-2 break-words text-lg font-semibold">
             <Link to={`/game/${gift.gameSlug}`} className="hover:underline">

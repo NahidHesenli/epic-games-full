@@ -30,7 +30,7 @@ function GameOfferCard({ offer, gamePath, giftable }: { offer: GameOffer; gamePa
         <h3 className="mt-2 text-lg font-semibold">{offer.title}</h3>
         <p className="mt-3 text-sm leading-6 text-white/55">{offer.description}</p>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <span>{formatPrice(offer.price)}</span>
+          <span>{formatPrice(offer.price, t)}</span>
           <div className="flex flex-wrap items-center gap-3">
             {offer.requiresBaseGame && <span className="text-xs text-white/40">{t("Requires base game")}</span>}
             <button disabled={isLoading} onClick={act} className="rounded-lg border border-white/30 px-4 py-2 text-xs font-semibold disabled:opacity-40">

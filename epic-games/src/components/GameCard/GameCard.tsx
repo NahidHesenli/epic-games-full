@@ -37,8 +37,8 @@ function GameCard({ game }: { game: FeaturedGame }) {
           <h3 className="text-base font-semibold leading-snug">{game.title}</h3>
           <div className="flex flex-wrap items-center gap-2">
             {!!game.discount && <span className="rounded-md bg-epic-blue px-2 py-1 text-xs font-semibold text-black">-{game.discount}%</span>}
-            {game.originalPrice !== undefined && game.originalPrice > game.price && <span className="text-sm text-white/45 line-through">{formatPrice(game.originalPrice)}</span>}
-            <span className="text-sm font-medium">{game.releaseStatus === "upcoming" ? t("Coming Soon") : game.releaseStatus === "pre-purchase" ? `${t("Pre-Purchase")} · ${formatPrice(game.price)}` : formatPrice(game.price)}</span>
+            {game.originalPrice !== undefined && game.originalPrice > game.price && <span className="text-sm text-white/45 line-through">{formatPrice(game.originalPrice, t)}</span>}
+            <span className="text-sm font-medium">{game.releaseStatus === "upcoming" ? t("Coming Soon") : game.releaseStatus === "pre-purchase" ? `${t("Pre-Purchase")} · ${formatPrice(game.price, t)}` : formatPrice(game.price, t)}</span>
           </div>
         </div>
       </Link>

@@ -238,8 +238,8 @@ export default function GiftCheckout({ gameId, offerId, modal = false, onCancel 
                 {!review && (
                   <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                     {quote.discountPercent > 0 && <span className="rounded-md bg-epic-blue/15 px-2 py-0.5 text-epic-blue">-{quote.discountPercent}%</span>}
-                    {quote.originalPrice > quote.price && <span className="text-white/55 line-through">{formatPrice(quote.originalPrice)}</span>}
-                    <span>{formatPrice(quote.price)}</span>
+                    {quote.originalPrice > quote.price && <span className="text-white/55 line-through">{formatPrice(quote.originalPrice, t)}</span>}
+                    <span>{formatPrice(quote.price, t)}</span>
                   </p>
                 )}
                 {quote.discountEndsAt && <p className="text-xs text-white/60">{t("Sale ends {date}", { date: date.format(new Date(quote.discountEndsAt)) })}</p>}
@@ -264,7 +264,7 @@ export default function GiftCheckout({ gameId, offerId, modal = false, onCancel 
                     )}
                     <div className="flex items-center justify-between gap-3">
                       <dt className="text-white/65">{t("Order value")}</dt>
-                      <dd>{formatPrice(quote.price)}</dd>
+                      <dd>{formatPrice(quote.price, t)}</dd>
                     </div>
                     <div className="flex items-center justify-between gap-3 font-semibold">
                       <dt>{t("Card charge")}</dt>

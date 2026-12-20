@@ -26,7 +26,7 @@ function GameCarousel({ title, games }: GameCarouselProps) {
   return (
     <section className="min-w-0">
       <div className="mb-5 flex items-center justify-between">
-        <h2 className="text-xl font-semibold tracking-tight md:text-2xl">{title}</h2>
+        <h2 className="text-xl font-semibold tracking-tight md:text-2xl">{t(title)}</h2>
         <div className="flex items-center gap-2">
           <button
             type="button"
